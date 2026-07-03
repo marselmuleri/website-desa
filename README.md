@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kalender Digital Desa
 
-## Getting Started
+Sistem informasi pendataan penduduk desa berbasis kalender digital.
 
-First, run the development server:
+## Fitur Utama
+
+- Kalender digital untuk kejadian penduduk berdasarkan tanggal.
+- Halaman publik untuk Profil Desa dan Sejarah Desa.
+- Login admin tanpa dashboard terpisah.
+- Edit profil dan sejarah langsung dari website.
+- Integrasi input data melalui Google Form dan pembacaan data dari Google Spreadsheet publik.
+
+## Menjalankan Aplikasi
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variabel Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Salin [.env.example](.env.example) menjadi `.env.local` lalu isi tautan yang sesuai.
 
-## Learn More
+- `NEXT_PUBLIC_GOOGLE_FORM_URL`: tautan Google Form untuk input data.
+- `NEXT_PUBLIC_GOOGLE_SPREADSHEET_URL`: tautan Google Spreadsheet untuk akses data.
+- `GOOGLE_SHEET_CSV_URL`: tautan CSV publik spreadsheet yang dibaca API `/api/events`.
 
-To learn more about Next.js, take a look at the following resources:
+## Format Spreadsheet
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Spreadsheet publik sebaiknya memiliki kolom berikut:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `date` atau `tanggal` dengan format `YYYY-MM-DD`
+- `type` atau `jenis`
+- `name` atau `nama`
+- `note` atau `keterangan`
 
-## Deploy on Vercel
+Contoh baris:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+2026-07-15,Kematian,Bapak Ahmad,Almarhum tercatat pukul 07.20 WIB
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Login Admin
+
+- Akun demo: `admin` / `desa123`
+- Login diproses lewat server dan disimpan sebagai cookie, sehingga tetap bekerja saat dibuka dari alamat IP jaringan lokal.
+- Logout tersedia di navbar setelah admin masuk.
+
+## Catatan Data Desa
+
+- Perubahan Profil Desa dan Sejarah Desa disimpan di browser untuk demo ini.
+- Data kalender mencoba membaca dari Google Spreadsheet publik, lalu fallback ke data contoh bila spreadsheet belum diisi.
+
+## Build
+
+```bash
+npm run lint
+npm run build
+```
