@@ -5,13 +5,13 @@
   --color-primary-hover: #3D4E22;
   --color-secondary: #C8D6AA;
   --color-secondary-hover: #B8C89A;
-  --color-surface: #F4E9D7;
-  --color-surface-hover: #EADDC8;
+  --color-surface: #F5F2EC;
+  --color-surface-hover: #EBE6DE;
   --color-on-primary: #FFFFFF;
   --color-on-secondary: #2C3A1A;
   --color-on-surface: #2C3A1A;
-  --color-border: #D4C9B4;
-  --color-border-light: #E5DCCB;
+  --color-border: #D8D3CB;
+  --color-border-light: #E6E2DA;
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
 }
@@ -22,7 +22,7 @@ html {
 
 body {
   min-height: 100vh;
-  background: #FDFBF7;
+  background: #FBF9F6;
   color: #2C3A1A;
   font-family: var(--font-sans), sans-serif;
 }

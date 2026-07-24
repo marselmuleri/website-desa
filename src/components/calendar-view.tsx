@@ -52,58 +52,14 @@ export function CalendarView({
   };
 
   return (
-    <section className="grid gap-6 xl:grid-cols-[1.6fr_0.8fr]">
+    <div className="space-y-6">
       <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-primary/70 font-semibold">
-              Kalender Digital
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-primary sm:text-4xl font-serif">
-              Pantau peristiwa penduduk berdasarkan tanggal.
-            </h2>
-            <p className="mt-3 max-w-2xl text-base leading-6 text-on-surface/70">
-              Kalender ini memusatkan data kelahiran, kematian, perpindahan keluar, dan warga baru agar perangkat desa dapat membaca kejadian penting dengan cepat.
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:min-w-72">
-            {isAdmin ? (
-              <div className="rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-on-secondary">
-                Admin dapat menambah data melalui Google Form dan memantau spreadsheet.
-              </div>
-            ) : (
-              <div className="rounded-xl border border-border bg-surface-hover px-4 py-3 text-sm text-on-surface/70">
-                Warga dapat melihat kalender tanpa login.
-              </div>
-            )}
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={googleFormUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
-              >
-                Input Data
-              </a>
-              <a
-                href={googleSpreadsheetUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-md border border-border bg-white px-4 py-2 text-sm font-semibold text-on-surface transition hover:bg-surface"
-              >
-                Edit Data
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6 rounded-xl border border-border bg-white p-4">
-          <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => moveMonth(-1)}
-              className="rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+              className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
             >
               Sebelumnya
             </button>
@@ -113,13 +69,34 @@ export function CalendarView({
             <button
               type="button"
               onClick={() => moveMonth(1)}
-              className="rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+              className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
             >
               Berikutnya
             </button>
           </div>
 
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase tracking-[0.25em] text-on-surface/50 sm:text-sm">
+          <div className="flex items-center gap-2">
+            <a
+              href={googleFormUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+            >
+              Input Data
+            </a>
+            <a
+              href={googleSpreadsheetUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md border border-border bg-white px-3 py-1.5 text-sm font-semibold text-on-surface transition hover:bg-surface"
+            >
+              Edit Data
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-on-surface/50">
             {weekdayLabels.map((label) => (
               <div key={label} className="py-2">
                 {label}
@@ -127,7 +104,7 @@ export function CalendarView({
             ))}
           </div>
 
-          <div className="mt-2 grid grid-cols-7 gap-2">
+          <div className="mt-1 grid grid-cols-7 gap-1">
             {monthCells.map((cell) => {
               const cellEvents = cell.isoDate ? groupedEvents[cell.isoDate] ?? [] : [];
               const isSelected = cell.isoDate === selectedDate;
@@ -145,13 +122,13 @@ export function CalendarView({
                       setIsDetailOpen(true);
                     }
                   }}
-                  className={`min-h-24 rounded-xl border p-3 text-left transition ${
+                  className={`min-h-20 rounded-lg border p-2 text-left transition ${
                     cell.inCurrentMonth
                       ? "border-border bg-white hover:border-primary"
                       : "border-border-light bg-surface/30 text-on-surface/40"
                   } ${isSelected ? "ring-2 ring-primary" : ""}`}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-1">
                     <span
                       className={`text-sm font-semibold ${
                         isToday ? "text-primary" : "text-on-surface"
@@ -160,16 +137,16 @@ export function CalendarView({
                       {cell.label}
                     </span>
                     {hasEvents ? (
-                      <span className="rounded bg-secondary px-2 py-0.5 text-[11px] font-semibold text-on-secondary">
+                      <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary">
                         {cellEvents.length}
                       </span>
                     ) : null}
                   </div>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {cellEvents.slice(0, 3).map((event) => (
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    {cellEvents.slice(0, 2).map((event) => (
                       <span
                         key={event.id}
-                        className="rounded bg-secondary px-2 py-1 text-[10px] font-semibold text-on-secondary"
+                        className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary"
                       >
                         {event.type}
                       </span>
@@ -182,45 +159,37 @@ export function CalendarView({
         </div>
       </div>
 
-      <aside className="grid gap-6"><div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-sm uppercase tracking-[0.25em] text-primary/70 font-semibold">
-                Ringkasan Bulan Ini
-              </p>
-              <h3 className="mt-2 text-xl font-semibold text-primary font-serif">Data yang terbaca pada bulan aktif</h3>
-            </div>
-            <span className="rounded border border-border bg-white px-3 py-1 text-xs font-medium text-on-surface/60">
-              {monthEvents.length} entri
-            </span>
-          </div>
-
-          <div className="mt-4 space-y-3">
-            {monthEvents.length > 0 ? (
-              monthEvents.map((event) => (
-                <div
-                  key={event.id}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-border bg-white p-4"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-on-surface">{event.name}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-on-surface/50">
-                      {event.type}
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded bg-secondary px-3 py-1 text-xs font-medium text-on-secondary">
-                    {event.date}
-                  </span>
-                </div>
-              ))
-            ) : (
-              <p className="rounded-xl border border-border bg-surface-hover p-4 text-sm text-on-surface/60">
-                Belum ada data untuk bulan yang sedang dibuka.
-              </p>
-            )}
-          </div>
+      <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm font-semibold text-primary/70">
+            Ringkasan Bulan Ini
+          </p>
+          <span className="rounded border border-border bg-white px-2 py-0.5 text-xs font-medium text-on-surface/60">
+            {monthEvents.length} entri
+          </span>
         </div>
-      </aside>
+
+        {monthEvents.length > 0 ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {monthEvents.map((event) => (
+              <div
+                key={event.id}
+                className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm"
+              >
+                <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary">
+                  {event.type}
+                </span>
+                <span className="font-medium text-on-surface">{event.name}</span>
+                <span className="text-xs text-on-surface/50">{event.date}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-on-surface/60">
+            Belum ada data untuk bulan yang sedang dibuka.
+          </p>
+        )}
+      </div>
 
       {isDetailOpen ? (
         <div
@@ -271,6 +240,6 @@ export function CalendarView({
           </div>
         </div>
       ) : null}
-    </section>
+    </div>
   );
 }
