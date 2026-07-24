@@ -46,7 +46,7 @@ export function HomePage() {
 
       <CalendarView events={events} isAdmin={isAdmin} />
 
-      <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-secondary px-5 py-4">
+      <div className="flex items-center justify-between gap-4 rounded border border-border bg-secondary px-5 py-4">
         <p className="text-sm font-semibold text-on-secondary">
           Admin mencatat data lewat Google Form, warga cukup melihat kalender.
         </p>
@@ -54,7 +54,7 @@ export function HomePage() {
           href={googleFormUrl}
           target="_blank"
           rel="noreferrer"
-          className="shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+          className="shrink-0 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
         >
           Buka Form Input
         </a>

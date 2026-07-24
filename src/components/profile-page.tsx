@@ -51,7 +51,7 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={isEditing ? () => setIsEditing(false) : startEdit}
-              className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+              className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
             >
               {isEditing ? "Batal" : "Edit"}
             </button>
@@ -63,7 +63,7 @@ export function ProfilePage() {
                 <input
                   value={draft.name}
                   onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <Field label="Tagline">
@@ -71,7 +71,7 @@ export function ProfilePage() {
                   value={draft.tagline}
                   onChange={(event) => setDraft({ ...draft, tagline: event.target.value })}
                   rows={2}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <Field label="Deskripsi Singkat">
@@ -79,7 +79,7 @@ export function ProfilePage() {
                   value={draft.description}
                   onChange={(event) => setDraft({ ...draft, description: event.target.value })}
                   rows={4}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <Field label="Profil Desa">
@@ -87,7 +87,7 @@ export function ProfilePage() {
                   value={draft.profile}
                   onChange={(event) => setDraft({ ...draft, profile: event.target.value })}
                   rows={5}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <Field label="Visi dan Misi">
@@ -95,13 +95,13 @@ export function ProfilePage() {
                   value={draft.visionMission}
                   onChange={(event) => setDraft({ ...draft, visionMission: event.target.value })}
                   rows={6}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <button
                 type="button"
                 onClick={saveChanges}
-                className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+                className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
               >
                 Simpan Perubahan
               </button>

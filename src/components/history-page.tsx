@@ -45,7 +45,7 @@ export function HistoryPage() {
             <button
               type="button"
               onClick={isEditing ? () => setIsEditing(false) : startEdit}
-              className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+              className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
             >
               {isEditing ? "Batal" : "Edit"}
             </button>
@@ -57,7 +57,7 @@ export function HistoryPage() {
                 <input
                   value={draft.title}
                   onChange={(event) => setDraft({ ...draft, title: event.target.value })}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <Field label="Sejarah Singkat">
@@ -65,7 +65,7 @@ export function HistoryPage() {
                   value={draft.story}
                   onChange={(event) => setDraft({ ...draft, story: event.target.value })}
                   rows={6}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <Field label="Perkembangan Desa">
@@ -73,13 +73,13 @@ export function HistoryPage() {
                   value={draft.development}
                   onChange={(event) => setDraft({ ...draft, development: event.target.value })}
                   rows={6}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  className="w-full rounded-sm border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
                 />
               </Field>
               <button
                 type="button"
                 onClick={saveChanges}
-                className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+                className="rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
               >
                 Simpan Perubahan
               </button>

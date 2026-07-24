@@ -32,7 +32,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
+                  className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
                     active
                       ? "bg-secondary text-on-secondary"
                       : "text-on-primary/75 hover:bg-secondary hover:text-on-secondary"
@@ -47,7 +47,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
             {isAdmin ? (
               <>
-                <span className="hidden rounded-md bg-secondary px-2 py-1 text-xs font-semibold text-on-secondary sm:inline">
+                <span className="hidden rounded-sm bg-secondary px-2 py-1 text-xs font-semibold text-on-secondary sm:inline">
                   Admin
                 </span>
                 <form action="/api/auth/logout" method="post">

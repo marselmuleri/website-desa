@@ -61,7 +61,7 @@ export function CalendarView({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+      <div className="rounded-lg border border-border bg-surface p-4 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-lg font-semibold text-primary sm:text-xl font-serif">
             {formatMonthLabel(monthAnchor)}
@@ -73,7 +73,7 @@ export function CalendarView({
                 href={googleFormUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+                className="rounded-sm bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
               >
                 Input Data
               </a>
@@ -81,7 +81,7 @@ export function CalendarView({
                 href={googleSpreadsheetUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-md border border-border bg-white px-3 py-1.5 text-sm font-semibold text-on-surface transition hover:bg-surface"
+                className="rounded-sm border border-border bg-white px-3 py-1.5 text-sm font-semibold text-on-surface transition hover:bg-surface"
               >
                 Edit Data
               </a>
@@ -116,7 +116,7 @@ export function CalendarView({
                       setIsDetailOpen(true);
                     }
                   }}
-                  className={`min-h-20 rounded-lg border p-2 text-left transition ${cell.inCurrentMonth
+                  className={`min-h-20 rounded-sm border p-2 text-left transition ${cell.inCurrentMonth
                       ? "border-border bg-white hover:border-primary"
                       : "border-border-light bg-surface/30 text-on-surface/40"
                     } ${isSelected ? "ring-2 ring-primary" : ""}`}
@@ -154,28 +154,28 @@ export function CalendarView({
           <button
             type="button"
             onClick={() => moveYear(-1)}
-            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
           >
             Tahun Sebelumnya
           </button>
           <button
             type="button"
             onClick={() => moveMonth(-1)}
-            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
           >
             Sebelumnya
           </button>
           <button
             type="button"
             onClick={() => moveMonth(1)}
-            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
           >
             Berikutnya
           </button>
           <button
             type="button"
             onClick={() => moveYear(1)}
-            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
           >
             Tahun Berikutnya
           </button>
@@ -190,7 +190,7 @@ export function CalendarView({
           aria-modal="true"
         >
           <div
-            className="mx-4 w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-2xl border border-border bg-surface p-6"
+            className="mx-4 w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-lg border border-border bg-surface p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4">
@@ -200,7 +200,7 @@ export function CalendarView({
               <button
                 type="button"
                 onClick={closeDetail}
-                className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+                className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
               >
                 Tutup
               </button>
@@ -211,7 +211,7 @@ export function CalendarView({
                 selectedEvents.map((event) => (
                   <article
                     key={event.id}
-                    className="rounded-xl border border-border bg-white p-4"
+                    className="rounded border border-border bg-white p-4"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded bg-secondary px-3 py-1 text-xs font-semibold text-on-secondary">
@@ -223,7 +223,7 @@ export function CalendarView({
                   </article>
                 ))
               ) : (
-                <div className="rounded-xl border border-dashed border-border bg-surface-hover p-6 text-sm leading-6 text-on-surface/60">
+                <div className="rounded border border-dashed border-border bg-surface-hover p-6 text-sm leading-6 text-on-surface/60">
                   Belum ada data pada tanggal ini. Admin dapat menambahkan kejadian baru melalui Google Form.
                 </div>
               )}
