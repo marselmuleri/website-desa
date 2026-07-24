@@ -39,6 +39,7 @@ Copy `.env.example` — three vars for Google Forms/Sheets integration. All publ
 ## Style
 
 - Tailwind CSS v4 (`@import "tailwindcss"`, no `tailwind.config`). Use `@theme inline` / `@variant` — the v4 API differs significantly from v3.
-- Dark theme only. `"use client"` on interactive components only (server components elsewhere).
+- Design tokens defined in `globals.css` `@theme inline`: `primary`, `secondary`, `surface`, `on-*` text colors, `border`/`border-light`, `font-serif`/`font-sans`.
+- Light theme only. `"use client"` on interactive components only (server components elsewhere).
 - Indonesian language throughout UI.
 - `whitespace-pre-line` on multi-line text content.
