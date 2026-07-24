@@ -256,3 +256,19 @@ export function sortEvents(events: VillageEvent[]) {
     return left.date.localeCompare(right.date);
   });
 }
+
+const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_EVENTS_URL ?? "";
+
+export async function fetchVillageEvents(): Promise<VillageEvent[]> {
+  if (!APPS_SCRIPT_URL) return defaultVillageEvents;
+
+  try {
+    const response = await fetch(APPS_SCRIPT_URL, { next: { revalidate: 60 } });
+    if (!response.ok) return defaultVillageEvents;
+
+    const data = (await response.json()) as VillageEvent[];
+    return data.length ? sortEvents(data) : defaultVillageEvents;
+  } catch {
+    return defaultVillageEvents;
+  }
+}
