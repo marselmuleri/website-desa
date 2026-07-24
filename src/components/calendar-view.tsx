@@ -11,7 +11,7 @@ import {
   isSameDay,
   type VillageEvent,
 } from "@/lib/village-data";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 const weekdayLabels = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
@@ -28,6 +28,9 @@ export function CalendarView({
 }) {
   const [selectedDate, setSelectedDate] = useState(todayIso());
   const [monthAnchor, setMonthAnchor] = useState(() => new Date());
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
+
+  const closeDetail = useCallback(() => setIsDetailOpen(false), []);
 
   const monthCells = useMemo(() => buildMonthGrid(monthAnchor), [monthAnchor]);
   const groupedEvents = useMemo(() => groupEventsByDate(events), [events]);
@@ -49,7 +52,7 @@ export function CalendarView({
   };
 
   return (
-    <section className="grid gap-6 xl:grid-cols-[1.6fr_0.9fr]">
+    <section className="grid gap-6 xl:grid-cols-[1.6fr_0.8fr]">
       <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -139,6 +142,7 @@ export function CalendarView({
                   onClick={() => {
                     if (cell.isoDate) {
                       setSelectedDate(cell.isoDate);
+                      setIsDetailOpen(true);
                     }
                   }}
                   className={`min-h-24 rounded-xl border p-3 text-left transition ${
@@ -178,43 +182,7 @@ export function CalendarView({
         </div>
       </div>
 
-      <aside className="grid gap-6">
-        <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-          <p className="text-sm uppercase tracking-[0.25em] text-primary/70 font-semibold">
-            Rincian tanggal
-          </p>
-          <h3 className="mt-2 text-2xl font-bold text-primary font-serif">
-            {formatDisplayDate(selectedDate)}
-          </h3>
-          <p className="mt-2 text-sm leading-6 text-on-surface/60">
-            Klik tanggal pada kalender untuk melihat daftar kejadian yang tercatat pada hari itu.
-          </p>
-
-          <div className="mt-5 space-y-3">
-            {selectedEvents.length > 0 ? (
-              selectedEvents.map((event) => (
-                <article
-                  key={event.id}
-                  className="rounded-xl border border-border bg-white p-4"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-secondary px-3 py-1 text-xs font-semibold text-on-secondary">
-                      {event.type}
-                    </span>
-                    <h4 className="text-base font-semibold text-on-surface">{event.name}</h4>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-on-surface/60">{event.note}</p>
-                </article>
-              ))
-            ) : (
-              <div className="rounded-xl border border-dashed border-border bg-surface-hover p-6 text-sm leading-6 text-on-surface/60">
-                Belum ada data pada tanggal ini. Admin dapat menambahkan kejadian baru melalui Google Form.
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
+      <aside className="grid gap-6"><div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-primary/70 font-semibold">
@@ -253,6 +221,56 @@ export function CalendarView({
           </div>
         </div>
       </aside>
+
+      {isDetailOpen ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          onClick={closeDetail}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="mx-4 w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-2xl border border-border bg-surface p-6"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <h3 className="text-2xl font-bold text-primary font-serif">
+                {formatDisplayDate(selectedDate)}
+              </h3>
+              <button
+                type="button"
+                onClick={closeDetail}
+                className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+              >
+                Tutup
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-3">
+              {selectedEvents.length > 0 ? (
+                selectedEvents.map((event) => (
+                  <article
+                    key={event.id}
+                    className="rounded-xl border border-border bg-white p-4"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded bg-secondary px-3 py-1 text-xs font-semibold text-on-secondary">
+                        {event.type}
+                      </span>
+                      <h4 className="text-base font-semibold text-on-surface">{event.name}</h4>
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-on-surface/60">{event.note}</p>
+                  </article>
+                ))
+              ) : (
+                <div className="rounded-xl border border-dashed border-border bg-surface-hover p-6 text-sm leading-6 text-on-surface/60">
+                  Belum ada data pada tanggal ini. Admin dapat menambahkan kejadian baru melalui Google Form.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
