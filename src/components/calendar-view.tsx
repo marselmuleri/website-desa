@@ -75,24 +75,26 @@ export function CalendarView({
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={googleFormUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
-            >
-              Input Data
-            </a>
-            <a
-              href={googleSpreadsheetUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-md border border-border bg-white px-3 py-1.5 text-sm font-semibold text-on-surface transition hover:bg-surface"
-            >
-              Edit Data
-            </a>
-          </div>
+          {isAdmin ? (
+            <div className="flex items-center gap-2">
+              <a
+                href={googleFormUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+              >
+                Input Data
+              </a>
+              <a
+                href={googleSpreadsheetUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md border border-border bg-white px-3 py-1.5 text-sm font-semibold text-on-surface transition hover:bg-surface"
+              >
+                Edit Data
+              </a>
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-4">

@@ -44,11 +44,11 @@ export function ProfilePage() {
         </div>
       </article>
 
-      <aside className="space-y-6">
-        <div className="rounded-2xl border border-border bg-surface p-6">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-lg font-bold text-primary font-serif">Edit Profil Desa</h2>
-            {isAdmin ? (
+      {isAdmin ? (
+        <aside className="space-y-6">
+          <div className="rounded-2xl border border-border bg-surface p-6">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-lg font-bold text-primary font-serif">Edit Profil Desa</h2>
               <button
                 type="button"
                 onClick={isEditing ? () => setIsEditing(false) : startEdit}
@@ -56,75 +56,71 @@ export function ProfilePage() {
               >
                 {isEditing ? "Batal" : "Edit"}
               </button>
+            </div>
+
+            {isEditing ? (
+              <div className="mt-4 space-y-4">
+                <Field label="Nama Desa">
+                  <input
+                    value={draft.name}
+                    onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+                    className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  />
+                </Field>
+                <Field label="Tagline">
+                  <textarea
+                    value={draft.tagline}
+                    onChange={(event) => setDraft({ ...draft, tagline: event.target.value })}
+                    rows={2}
+                    className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  />
+                </Field>
+                <Field label="Deskripsi Singkat">
+                  <textarea
+                    value={draft.description}
+                    onChange={(event) => setDraft({ ...draft, description: event.target.value })}
+                    rows={4}
+                    className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  />
+                </Field>
+                <Field label="Profil Desa">
+                  <textarea
+                    value={draft.profile}
+                    onChange={(event) => setDraft({ ...draft, profile: event.target.value })}
+                    rows={5}
+                    className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  />
+                </Field>
+                <Field label="Visi dan Misi">
+                  <textarea
+                    value={draft.visionMission}
+                    onChange={(event) => setDraft({ ...draft, visionMission: event.target.value })}
+                    rows={6}
+                    className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
+                  />
+                </Field>
+                <button
+                  type="button"
+                  onClick={saveChanges}
+                  className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
+                >
+                  Simpan Perubahan
+                </button>
+              </div>
+            ) : (
+              <div className="mt-4 rounded-xl border border-dashed border-border bg-surface-hover p-5 text-sm leading-7 text-on-surface/60">
+                Admin dapat mengubah profil tanpa menyentuh source code.
+              </div>
+            )}
+
+            {notice ? (
+              <p className="mt-4 rounded-lg border border-border bg-secondary px-3 py-2 text-sm text-on-secondary">
+                {notice}
+              </p>
             ) : null}
           </div>
-
-          {!isAdmin ? (
-            <div className="mt-4 rounded-xl border border-dashed border-border bg-surface-hover p-5 text-sm leading-7 text-on-surface/60">
-              Login sebagai admin untuk mengubah isi profil desa langsung dari website.
-            </div>
-          ) : isEditing ? (
-            <div className="mt-4 space-y-4">
-              <Field label="Nama Desa">
-                <input
-                  value={draft.name}
-                  onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
-                />
-              </Field>
-              <Field label="Tagline">
-                <textarea
-                  value={draft.tagline}
-                  onChange={(event) => setDraft({ ...draft, tagline: event.target.value })}
-                  rows={2}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
-                />
-              </Field>
-              <Field label="Deskripsi Singkat">
-                <textarea
-                  value={draft.description}
-                  onChange={(event) => setDraft({ ...draft, description: event.target.value })}
-                  rows={4}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
-                />
-              </Field>
-              <Field label="Profil Desa">
-                <textarea
-                  value={draft.profile}
-                  onChange={(event) => setDraft({ ...draft, profile: event.target.value })}
-                  rows={5}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
-                />
-              </Field>
-              <Field label="Visi dan Misi">
-                <textarea
-                  value={draft.visionMission}
-                  onChange={(event) => setDraft({ ...draft, visionMission: event.target.value })}
-                  rows={6}
-                  className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-on-surface outline-none placeholder:text-on-surface/40 focus:border-primary"
-                />
-              </Field>
-              <button
-                type="button"
-                onClick={saveChanges}
-                className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
-              >
-                Simpan Perubahan
-              </button>
-            </div>
-          ) : (
-            <div className="mt-4 rounded-xl border border-dashed border-border bg-surface-hover p-5 text-sm leading-7 text-on-surface/60">
-              Admin dapat mengubah profil tanpa menyentuh source code.
-            </div>
-          )}
-
-          {notice ? (
-            <p className="mt-4 rounded-lg border border-border bg-secondary px-3 py-2 text-sm text-on-secondary">
-              {notice}
-            </p>
-          ) : null}
-        </div>
-      </aside>
+        </aside>
+      ) : null}
     </section>
   );
 }
