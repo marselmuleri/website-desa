@@ -51,29 +51,21 @@ export function CalendarView({
     });
   };
 
+  const moveYear = (offset: number) => {
+    setMonthAnchor((current) => {
+      const nextYear = new Date(current);
+      nextYear.setFullYear(nextYear.getFullYear() + offset);
+      return nextYear;
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => moveMonth(-1)}
-              className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-            >
-              Sebelumnya
-            </button>
-            <h3 className="text-lg font-semibold text-primary sm:text-xl font-serif">
-              {formatMonthLabel(monthAnchor)}
-            </h3>
-            <button
-              type="button"
-              onClick={() => moveMonth(1)}
-              className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-            >
-              Berikutnya
-            </button>
-          </div>
+          <h3 className="text-lg font-semibold text-primary sm:text-xl font-serif">
+            {formatMonthLabel(monthAnchor)}
+          </h3>
 
           {isAdmin ? (
             <div className="flex items-center gap-2">
@@ -157,39 +149,38 @@ export function CalendarView({
             })}
           </div>
         </div>
-      </div>
 
-      {/* <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6"> */}
-      {/*   <div className="flex items-center justify-between gap-4"> */}
-      {/*     <p className="text-sm font-semibold text-primary/70"> */}
-      {/*       Ringkasan Bulan Ini */}
-      {/*     </p> */}
-      {/*     <span className="rounded border border-border bg-white px-2 py-0.5 text-xs font-medium text-on-surface/60"> */}
-      {/*       {monthEvents.length} entri */}
-      {/*     </span> */}
-      {/*   </div> */}
-      {/**/}
-      {/*   {monthEvents.length > 0 ? ( */}
-      {/*     <div className="mt-3 flex flex-wrap gap-2"> */}
-      {/*       {monthEvents.map((event) => ( */}
-      {/*         <div */}
-      {/*           key={event.id} */}
-      {/*           className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm" */}
-      {/*         > */}
-      {/*           <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary"> */}
-      {/*             {event.type} */}
-      {/*           </span> */}
-      {/*           <span className="font-medium text-on-surface">{event.name}</span> */}
-      {/*           <span className="text-xs text-on-surface/50">{event.date}</span> */}
-      {/*         </div> */}
-      {/*       ))} */}
-      {/*     </div> */}
-      {/*   ) : ( */}
-      {/*     <p className="mt-3 text-sm text-on-surface/60"> */}
-      {/*       Belum ada data untuk bulan yang sedang dibuka. */}
-      {/*     </p> */}
-      {/*   )} */}
-      {/* </div> */}
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => moveYear(-1)}
+            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+          >
+            Tahun Sebelumnya
+          </button>
+          <button
+            type="button"
+            onClick={() => moveMonth(-1)}
+            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+          >
+            Sebelumnya
+          </button>
+          <button
+            type="button"
+            onClick={() => moveMonth(1)}
+            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+          >
+            Berikutnya
+          </button>
+          <button
+            type="button"
+            onClick={() => moveYear(1)}
+            className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+          >
+            Tahun Berikutnya
+          </button>
+        </div>
+      </div>
 
       {isDetailOpen ? (
         <div
