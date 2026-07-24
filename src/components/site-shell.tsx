@@ -53,11 +53,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <form action="/api/auth/logout" method="post">
                   <button
                     type="submit"
-                    className="group rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+                    className="group relative rounded-md bg-secondary px-2.5 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
                   >
-                    <span className="inline-flex items-center gap-1">
-                      <span className="text-base">👤</span>
-                      <span className="overflow-hidden whitespace-nowrap transition-all duration-300 max-w-0 group-hover:max-w-16">Logout</span>
+                    <span className="text-base">👤</span>
+                    <span className="pointer-events-none absolute left-full top-1/2 ml-1.5 -translate-y-1/2 whitespace-nowrap text-sm font-semibold text-on-secondary transition-all duration-300 opacity-0 translate-x-[-6px] group-hover:translate-x-0 group-hover:opacity-100">
+                      Logout
                     </span>
                   </button>
                 </form>
@@ -65,11 +65,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ) : (
               <Link
                 href="/login"
-                className="group rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+                className="group relative rounded-md bg-secondary px-2.5 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
               >
-                <span className="inline-flex items-center gap-1">
-                  <span className="text-base">👤</span>
-                  <span className="overflow-hidden whitespace-nowrap transition-all duration-300 max-w-0 group-hover:max-w-12">Login</span>
+                <span className="text-base">👤</span>
+                <span className="pointer-events-none absolute left-full top-1/2 ml-1.5 -translate-y-1/2 whitespace-nowrap text-sm font-semibold text-on-secondary transition-all duration-300 opacity-0 translate-x-[-6px] group-hover:translate-x-0 group-hover:opacity-100">
+                  Login
                 </span>
               </Link>
             )}
