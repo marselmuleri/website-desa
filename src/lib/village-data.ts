@@ -1,4 +1,5 @@
 export type CalendarEventType =
+  | "Pernikahan"
   | "Kelahiran"
   | "Kematian"
   | "Perpindahan Keluar"
@@ -33,34 +34,75 @@ export interface DayCell {
   label: number | null;
 }
 
+export interface AdminDataSource {
+  label: string;
+  description: string;
+  eventType: CalendarEventType;
+  nameColumns: string[][];
+  noteColumns?: string[];
+  formUrl: string;
+  spreadsheetUrl: string;
+}
+
+export const adminDataSources: AdminDataSource[] = [
+  {
+    label: "Data Pernikahan",
+    description: "Form untuk input pernikahan warga beserta arsip spreadsheet pendukung.",
+    eventType: "Pernikahan",
+    nameColumns: [["nama pasangan", "pasangan"], ["nama suami", "suami"], ["nama istri", "istri"]],
+    noteColumns: ["keterangan", "catatan", "detail", "notes"],
+    formUrl: "https://forms.gle/LmRzqoxLJnbo9pbo7",
+    spreadsheetUrl:
+      "https://docs.google.com/spreadsheets/d/1OnbwAvY82Hr_XNWTuokj9zkMY7mxIhS6Zl9ui2kT-Mo/edit?usp=sharing",
+  },
+  {
+    label: "Data Kepindahan Penduduk",
+    description: "Form untuk mencatat penduduk yang pindah keluar atau mutasi domisili.",
+    eventType: "Perpindahan Keluar",
+    nameColumns: [["nama", "nama warga", "penduduk"]],
+    noteColumns: ["keterangan", "catatan", "detail", "notes"],
+    formUrl: "https://forms.gle/MXGH9q8qmkg23mg67",
+    spreadsheetUrl:
+      "https://docs.google.com/spreadsheets/d/1fMtumt6joUovzJgQb7d048pJgAy1iE0E_ZzpAxag89o/edit?usp=sharing",
+  },
+  {
+    label: "Data Kematian",
+    description: "Form untuk pendataan kematian agar pencatatan desa tetap rapi.",
+    eventType: "Kematian",
+    nameColumns: [["nama", "nama almarhum", "almarhum", "nama warga"]],
+    noteColumns: ["keterangan", "catatan", "detail", "notes"],
+    formUrl: "https://forms.gle/EDuj9ucJay8kT9S96",
+    spreadsheetUrl:
+      "https://docs.google.com/spreadsheets/d/1WiMRFtPXbCubldGAsZGWNrhurymmFkArrCOI2lXbAI8/edit?usp=sharing",
+  },
+];
+
 export const googleFormUrl =
-  process.env.NEXT_PUBLIC_GOOGLE_FORM_URL ??
-  "https://forms.gle/isi-tautan-google-form-desa";
+  process.env.NEXT_PUBLIC_GOOGLE_FORM_URL ?? adminDataSources[0].formUrl;
 
 export const googleSpreadsheetUrl =
-  process.env.NEXT_PUBLIC_GOOGLE_SPREADSHEET_URL ??
-  "https://docs.google.com/spreadsheets/d/isi-tautan-spreadsheet-desa";
+  process.env.NEXT_PUBLIC_GOOGLE_SPREADSHEET_URL ?? adminDataSources[0].spreadsheetUrl;
 
 export const adminCredentials = {
-  username: "admin",
-  password: "desa123",
+  username: process.env.ADMIN_USERNAME ?? "admin",
+  password: process.env.ADMIN_PASSWORD ?? "desa123",
 };
 
 export const defaultVillageProfile: VillageProfile = {
-  name: "Desa Sinar Lestari",
+  name: "Desa Sambilawang",
   tagline: "Kalender digital pendataan penduduk yang rapi, cepat, dan mudah diakses.",
   description:
     "Sistem ini mendigitalisasi pencatatan kependudukan yang sebelumnya ditempel pada kalender fisik, sehingga perangkat desa dapat memantau kejadian penting berdasarkan tanggal secara terstruktur.",
   profile:
-    "Desa Sinar Lestari adalah desa yang mengutamakan pelayanan penduduk berbasis data. Website ini dipakai sebagai pusat informasi tanggalan kejadian kependudukan, bukan sekadar website profil biasa.",
+    "Desa Sambilawang adalah desa yang mengutamakan pelayanan penduduk berbasis data. Website ini dipakai sebagai pusat informasi tanggalan kejadian kependudukan, bukan sekadar website profil biasa.",
   visionMission:
-    "Visi: mewujudkan administrasi desa yang tertib, transparan, dan responsif.\n\nMisi: memudahkan pendataan kelahiran, kematian, perpindahan, dan warga baru; menyajikan data berdasarkan tanggal; serta memberi ruang pengelolaan profil dan sejarah desa tanpa mengubah kode program.",
+    "Visi: mewujudkan administrasi desa yang tertib, transparan, dan responsif.\n\nMisi: memudahkan pendataan pernikahan, kematian, dan perpindahan; menyajikan data berdasarkan tanggal; serta memberi ruang pengelolaan profil dan sejarah desa tanpa mengubah kode program.",
 };
 
 export const defaultVillageHistory: VillageHistory = {
-  title: "Sejarah Singkat Desa Sinar Lestari",
+  title: "Sejarah Singkat Desa Sambilawang",
   story:
-    "Desa Sinar Lestari tumbuh dari permukiman agraris yang berkembang di sekitar jalur perdagangan lokal. Seiring bertambahnya penduduk, kebutuhan administrasi menjadi lebih kompleks dan memerlukan sistem pendataan yang lebih tertib.",
+    "Desa Sambilawang tumbuh dari permukiman agraris yang berkembang di sekitar jalur perdagangan lokal. Seiring bertambahnya penduduk, kebutuhan administrasi menjadi lebih kompleks dan memerlukan sistem pendataan yang lebih tertib.",
   development:
     "Dalam beberapa dekade terakhir, desa berkembang melalui perbaikan jalan lingkungan, penguatan layanan kependudukan, dan pembaruan sarana informasi. Digitalisasi kalender penduduk menjadi langkah lanjutan untuk menjaga akurasi data dan memudahkan akses informasi bagi warga maupun perangkat desa.",
 };
@@ -72,6 +114,13 @@ export const defaultVillageEvents: VillageEvent[] = [
     type: "Kematian",
     name: "Bapak Ahmad",
     note: "Almarhum tercatat pada pukul 07.20 WIB di Dusun Melati.",
+  },
+  {
+    id: "event-1b",
+    date: "2026-07-16",
+    type: "Pernikahan",
+    name: "Andi & Siti",
+    note: "Akta pernikahan dicatat pada kantor desa setempat.",
   },
   {
     id: "event-2",
@@ -148,7 +197,8 @@ export function buildMonthGrid(baseDate: Date) {
   const year = baseDate.getFullYear();
   const month = baseDate.getMonth();
   const firstDay = new Date(year, month, 1);
-  const startDay = firstDay.getDay();
+  // Grid calendar uses Monday as the first day of the week.
+  const startDay = (firstDay.getDay() + 6) % 7;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const previousMonthDays = new Date(year, month, 0).getDate();
 

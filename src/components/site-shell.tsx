@@ -1,6 +1,5 @@
 "use client";
 
-import { googleFormUrl, googleSpreadsheetUrl } from "@/lib/village-data";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -14,77 +13,36 @@ const navigation = [
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { isAdmin } = useAppState();
+  const { isAdmin, profile } = useAppState();
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 border-b border-border bg-primary">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link href="/" className="text-lg font-semibold text-on-primary">
-            Kalender Digital Desa
+    <div className="flex min-h-screen flex-col bg-[#fdfbf6] text-[#2b301f]">
+      <header className="sticky top-0 z-20 border-b border-[#38471f]/30 bg-[#4a5e2a] text-white shadow-sm">
+        <div className="mx-auto flex min-h-18 w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-6 py-3 lg:px-16">
+          <Link href="/" className="shrink-0">
+            <span className="block font-[family-name:var(--font-heading)] text-xl font-bold leading-none">{profile.name}</span>
+            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.17em] text-[#f4e9d7]">Kalender Penduduk Digital</span>
           </Link>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            {navigation.map((item) => {
-              const active = pathname === item.href;
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
-                    active
-                      ? "bg-secondary text-on-secondary"
-                      : "text-on-primary/75 hover:bg-secondary hover:text-on-secondary"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-2">
-            {isAdmin ? (
-              <>
-                <span className="hidden rounded-sm bg-secondary px-2 py-1 text-xs font-semibold text-on-secondary sm:inline">
-                  Admin
-                </span>
-                <form action="/api/auth/logout" method="post">
-                  <button
-                    type="submit"
-                    className="group relative px-2.5 py-1.5 text-sm font-semibold transition"
-                  >
-                    <span className="inline-block text-base brightness-0">👤</span>
-                    <span className="pointer-events-none absolute right-full top-1/2 mr-1.5 -translate-y-1/2 whitespace-nowrap text-sm font-semibold text-on-primary transition-all duration-300 opacity-0 translate-x-[6px] group-hover:translate-x-0 group-hover:opacity-100">
-                      Logout
-                    </span>
-                  </button>
-                </form>
-              </>
-            ) : (
-              <Link
-                href="/login"
-                className="group relative px-2.5 py-1.5 text-sm font-semibold transition"
-              >
-                <span className="inline-block text-base brightness-0">👤</span>
-                <span className="pointer-events-none absolute right-full top-1/2 mr-1.5 -translate-y-1/2 whitespace-nowrap text-sm font-semibold text-on-primary transition-all duration-300 opacity-0 translate-x-[6px] group-hover:translate-x-0 group-hover:opacity-100">
-                  Login
-                </span>
+          <nav aria-label="Navigasi utama" className="order-3 flex w-full items-center gap-1 overflow-x-auto pb-1 text-sm font-bold sm:order-none sm:w-auto sm:pb-0">
+            {navigation.map((item) => (
+              <Link key={item.href} href={item.href} className={`whitespace-nowrap rounded-lg px-3 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${pathname === item.href ? "bg-[#c8d6aa] text-[#2b301f]" : "hover:bg-white/15"}`}>
+                {item.label}
               </Link>
-            )}
-          </div>
+            ))}
+          </nav>
+          {isAdmin ? (
+            <form action="/api/auth/logout" method="post"><button className="rounded-full border border-white px-4 py-2 text-sm font-bold transition hover:bg-white hover:text-[#4a5e2a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Logout</button></form>
+          ) : (
+            <Link href="/login" className="rounded-full border border-white px-4 py-2 text-sm font-bold transition hover:bg-white hover:text-[#4a5e2a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Login Admin</Link>
+          )}
         </div>
       </header>
-
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-        {children}
-      </main>
-
-      <footer className="border-t border-border bg-primary py-6">
-        <p className="text-center text-sm text-on-primary/60">
-          Sistem Pendataan Penduduk Desa
-        </p>
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-6 py-10 lg:px-16 lg:py-16">{children}</main>
+      <footer className="bg-[#38471f] text-[#f4e9d7]">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-5 px-6 py-8 text-sm lg:grid-cols-[1.4fr_1fr] lg:px-16">
+          <div><p className="font-[family-name:var(--font-heading)] text-xl font-bold text-white">{profile.name}</p><p className="mt-2 max-w-xl leading-6">Sistem informasi pendataan penduduk berbasis kalender digital untuk pelayanan desa yang lebih tertib.</p></div>
+          <p className="self-end text-left text-xs text-[#c8d6aa] lg:text-right">© {new Date().getFullYear()} Pemerintah Desa Sambilawang. Akses pengelolaan hanya untuk admin.</p>
+        </div>
       </footer>
     </div>
   );

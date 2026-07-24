@@ -1,13 +1,15 @@
 import { LoginPage } from "@/components/login-page";
 
-export default function LoginRoute({
+export default async function LoginRoute({
   searchParams,
 }: {
-  searchParams?: { error?: string };
+  searchParams?: Promise<{ error?: string }>;
 }) {
+  const resolvedSearchParams = await searchParams;
+
   return (
     <LoginPage
-      error={searchParams?.error === "invalid" ? "Akun tidak cocok. Periksa username dan password admin." : undefined}
+      error={resolvedSearchParams?.error === "invalid" ? "Akun tidak cocok. Periksa username dan password admin." : undefined}
     />
   );
 }

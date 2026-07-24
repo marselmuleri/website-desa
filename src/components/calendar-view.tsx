@@ -1,236 +1,45 @@
 "use client";
 
-import {
-  buildMonthGrid,
-  formatDisplayDate,
-  formatIsoDate,
-  formatMonthLabel,
-  googleFormUrl,
-  googleSpreadsheetUrl,
-  groupEventsByDate,
-  isSameDay,
-  type VillageEvent,
-} from "@/lib/village-data";
-import { useCallback, useMemo, useState } from "react";
+import { adminDataSources, buildMonthGrid, formatDisplayDate, formatIsoDate, formatMonthLabel, groupEventsByDate, isSameDay, type VillageEvent } from "@/lib/village-data";
+import { useMemo, useState } from "react";
 
-const weekdayLabels = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+const weekdayLabels = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+const eventTone: Record<VillageEvent["type"], { dot: string; badge: string }> = {
+  Pernikahan: { dot: "bg-[#4a5e2a]", badge: "bg-[#c8d6aa] text-[#2b301f]" },
+  Kelahiran: { dot: "bg-[#4a5e2a]", badge: "bg-[#c8d6aa] text-[#2b301f]" },
+  Kematian: { dot: "bg-[#c65b43]", badge: "bg-[#f4e9d7] text-[#8d3d2a]" },
+  "Perpindahan Keluar": { dot: "bg-[#d98a2b]", badge: "bg-[#fff1d6] text-[#825116]" },
+  "Warga Baru": { dot: "bg-[#4a5e2a]", badge: "bg-[#c8d6aa] text-[#2b301f]" },
+};
 
-function todayIso() {
-  return formatIsoDate(new Date());
-}
-
-export function CalendarView({
-  events,
-  isAdmin,
-}: {
-  events: VillageEvent[];
-  isAdmin: boolean;
-}) {
-  const [selectedDate, setSelectedDate] = useState(todayIso());
+export function CalendarView({ events, isAdmin }: { events: VillageEvent[]; isAdmin: boolean }) {
+  const [selectedDate, setSelectedDate] = useState(() => formatIsoDate(new Date()));
   const [monthAnchor, setMonthAnchor] = useState(() => new Date());
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
-
-  const closeDetail = useCallback(() => setIsDetailOpen(false), []);
-
   const monthCells = useMemo(() => buildMonthGrid(monthAnchor), [monthAnchor]);
   const groupedEvents = useMemo(() => groupEventsByDate(events), [events]);
   const selectedEvents = groupedEvents[selectedDate] ?? [];
-  const monthEvents = events.filter((event) => {
-    const eventDate = new Date(`${event.date}T00:00:00`);
-    return (
-      eventDate.getFullYear() === monthAnchor.getFullYear() &&
-      eventDate.getMonth() === monthAnchor.getMonth()
-    );
-  });
+  const moveMonth = (offset: number) => setMonthAnchor((current) => new Date(current.getFullYear(), current.getMonth() + offset, 1));
 
-  const moveMonth = (offset: number) => {
-    setMonthAnchor((current) => {
-      const nextMonth = new Date(current);
-      nextMonth.setMonth(nextMonth.getMonth() + offset);
-      return nextMonth;
-    });
-  };
-
-  const moveYear = (offset: number) => {
-    setMonthAnchor((current) => {
-      const nextYear = new Date(current);
-      nextYear.setFullYear(nextYear.getFullYear() + offset);
-      return nextYear;
-    });
-  };
-
-  return (
-    <div className="space-y-6">
-      <div className="rounded-lg border border-border bg-surface p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-lg font-semibold text-primary sm:text-xl font-serif">
-            {formatMonthLabel(monthAnchor)}
-          </h3>
-
-          {isAdmin ? (
-            <div className="flex items-center gap-2">
-              <a
-                href={googleFormUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-sm bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary transition hover:bg-primary-hover"
-              >
-                Input Data
-              </a>
-              <a
-                href={googleSpreadsheetUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-sm border border-border bg-white px-3 py-1.5 text-sm font-semibold text-on-surface transition hover:bg-surface"
-              >
-                Edit Data
-              </a>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="mt-4">
-          <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-on-surface/50">
-            {weekdayLabels.map((label) => (
-              <div key={label} className="py-2">
-                {label}
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-1 grid grid-cols-7 gap-1">
-            {monthCells.map((cell) => {
-              const cellEvents = cell.isoDate ? groupedEvents[cell.isoDate] ?? [] : [];
-              const isSelected = cell.isoDate === selectedDate;
-              const isToday = cell.isoDate ? isSameDay(cell.isoDate, new Date()) : false;
-              const hasEvents = cellEvents.length > 0;
-
-              return (
-                <button
-                  key={`${cell.isoDate ?? "empty"}-${cell.label}`}
-                  type="button"
-                  disabled={!cell.isoDate}
-                  onClick={() => {
-                    if (cell.isoDate) {
-                      setSelectedDate(cell.isoDate);
-                      setIsDetailOpen(true);
-                    }
-                  }}
-                  className={`min-h-20 rounded-sm border p-2 text-left transition ${cell.inCurrentMonth
-                      ? "border-border bg-white hover:border-primary"
-                      : "border-border-light bg-surface/30 text-on-surface/40"
-                    } ${isSelected ? "ring-2 ring-primary" : ""}`}
-                >
-                  <div className="flex items-start justify-between gap-1">
-                    <span
-                      className={`text-sm font-semibold ${isToday ? "text-primary" : "text-on-surface"
-                        }`}
-                    >
-                      {cell.label}
-                    </span>
-                    {hasEvents ? (
-                      <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary">
-                        {cellEvents.length}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {cellEvents.slice(0, 2).map((event) => (
-                      <span
-                        key={event.id}
-                        className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary"
-                      >
-                        {event.type}
-                      </span>
-                    ))}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="mt-4 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => moveYear(-1)}
-            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-          >
-            Tahun Sebelumnya
-          </button>
-          <button
-            type="button"
-            onClick={() => moveMonth(-1)}
-            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-          >
-            Sebelumnya
-          </button>
-          <button
-            type="button"
-            onClick={() => moveMonth(1)}
-            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-          >
-            Berikutnya
-          </button>
-          <button
-            type="button"
-            onClick={() => moveYear(1)}
-            className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-          >
-            Tahun Berikutnya
-          </button>
-        </div>
+  return <section aria-labelledby="calendar-title" className="grid gap-6 xl:grid-cols-[1.55fr_0.8fr]">
+    <div className="rounded-[24px] border border-[#dcd3bc] bg-white p-4 shadow-[0_10px_30px_rgba(74,94,42,0.08)] sm:p-6">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#4a5e2a]">Fitur Utama</p><h2 id="calendar-title" className="mt-2 font-[family-name:var(--font-heading)] text-4xl font-bold text-[#2b301f]">Kalender Digital</h2><p className="mt-2 max-w-xl leading-7 text-[#6b715c]">Pilih tanggal untuk melihat detail peristiwa kependudukan yang tercatat.</p></div>
+        {isAdmin ? <div className="flex flex-wrap gap-2"><a href={adminDataSources[0]?.formUrl ?? "#"} target="_blank" rel="noreferrer" className="rounded-xl bg-[#4a5e2a] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#38471f]">+ Input Data</a><a href={adminDataSources[0]?.spreadsheetUrl ?? "#"} target="_blank" rel="noreferrer" className="rounded-xl border border-[#4a5e2a] px-4 py-3 text-sm font-bold text-[#4a5e2a] transition hover:bg-[#f4e9d7]">Edit Data</a></div> : null}
       </div>
-
-      {isDetailOpen ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
-          onClick={closeDetail}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="mx-4 w-full max-w-lg max-h-[80vh] overflow-y-auto rounded-lg border border-border bg-surface p-6"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="text-2xl font-bold text-primary font-serif">
-                {formatDisplayDate(selectedDate)}
-              </h3>
-              <button
-                type="button"
-                onClick={closeDetail}
-                className="rounded-sm bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
-              >
-                Tutup
-              </button>
-            </div>
-
-            <div className="mt-5 space-y-3">
-              {selectedEvents.length > 0 ? (
-                selectedEvents.map((event) => (
-                  <article
-                    key={event.id}
-                    className="rounded border border-border bg-white p-4"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-secondary px-3 py-1 text-xs font-semibold text-on-secondary">
-                        {event.type}
-                      </span>
-                      <h4 className="text-base font-semibold text-on-surface">{event.name}</h4>
-                    </div>
-                    <p className="mt-2 text-sm leading-6 text-on-surface/60">{event.note}</p>
-                  </article>
-                ))
-              ) : (
-                <div className="rounded border border-dashed border-border bg-surface-hover p-6 text-sm leading-6 text-on-surface/60">
-                  Belum ada data pada tanggal ini. Admin dapat menambahkan kejadian baru melalui Google Form.
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <div className="mt-7 rounded-2xl bg-[#f4e9d7] p-3 sm:p-5">
+        <div className="mb-4 flex items-center justify-between gap-2"><button onClick={() => moveMonth(-1)} aria-label="Bulan sebelumnya" className="rounded-xl border border-[#dcd3bc] bg-white px-3 py-2 font-bold text-[#4a5e2a] transition hover:bg-[#c8d6aa]">‹</button><h3 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#2b301f] sm:text-2xl">{formatMonthLabel(monthAnchor)}</h3><button onClick={() => moveMonth(1)} aria-label="Bulan berikutnya" className="rounded-xl border border-[#dcd3bc] bg-white px-3 py-2 font-bold text-[#4a5e2a] transition hover:bg-[#c8d6aa]">›</button></div>
+        <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase tracking-wide text-[#6b715c] sm:gap-2 sm:text-xs">{weekdayLabels.map((label) => <div key={label} className="py-2">{label}</div>)}</div>
+        <div className="grid grid-cols-7 gap-1 sm:gap-2">{monthCells.map((cell) => {
+          const cellEvents = cell.isoDate ? groupedEvents[cell.isoDate] ?? [] : [];
+          const selected = cell.isoDate === selectedDate;
+          return <button key={cell.isoDate ?? `empty-${cell.label}`} type="button" disabled={!cell.isoDate} onClick={() => cell.isoDate && setSelectedDate(cell.isoDate)} aria-label={cell.isoDate ? `${formatDisplayDate(cell.isoDate)}, ${cellEvents.length} peristiwa` : undefined} className={`min-h-14 rounded-xl p-1.5 text-left transition focus-visible:outline-2 focus-visible:outline-[#4a5e2a] sm:min-h-20 sm:p-2 ${cell.inCurrentMonth ? "bg-white hover:bg-[#c8d6aa]" : "bg-white/45 text-[#6b715c]"} ${selected ? "bg-[#4a5e2a] text-white hover:bg-[#4a5e2a]" : "text-[#2b301f]"}`}>
+            <span className={`text-xs font-bold sm:text-sm ${!selected && cell.isoDate && isSameDay(cell.isoDate, new Date()) ? "text-[#4a5e2a] underline" : ""}`}>{cell.label}</span>
+            {cellEvents.length ? <span className="mt-2 flex flex-wrap gap-1" aria-hidden="true">{[...new Set(cellEvents.map((item) => item.type))].slice(0, 3).map((type) => <i key={type} className={`h-1.5 w-1.5 rounded-full ${selected ? "bg-white" : eventTone[type].dot}`} />)}</span> : null}
+          </button>;
+        })}</div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#6b715c]"><span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#4a5e2a]" /> Kelahiran & warga baru</span><span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#c65b43]" /> Kematian</span><span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#d98a2b]" /> Perpindahan</span></div>
     </div>
-  );
+    <aside className="rounded-[24px] border border-[#dcd3bc] bg-white p-5 shadow-[0_10px_30px_rgba(74,94,42,0.08)] sm:p-6"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#4a5e2a]">Detail Tanggal</p><h3 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2b301f]">{formatDisplayDate(selectedDate)}</h3><p className="mt-3 text-sm leading-6 text-[#6b715c]">{selectedEvents.length ? "Berikut peristiwa yang dicatat pada tanggal ini." : "Belum ada peristiwa kependudukan pada tanggal ini."}</p><div className="mt-6 space-y-3">{selectedEvents.map((event) => <article key={event.id} className="rounded-2xl border border-[#dcd3bc] bg-[#fdfbf6] p-4"><span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${eventTone[event.type].badge}`}>{event.type}</span><h4 className="mt-3 font-semibold text-[#2b301f]">{event.name}</h4><p className="mt-1 text-sm leading-6 text-[#6b715c]">{event.note}</p></article>)}</div></aside>
+  </section>;
 }

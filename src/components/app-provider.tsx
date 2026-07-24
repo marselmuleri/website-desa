@@ -54,6 +54,29 @@ function readJson<T>(key: string, fallback: T) {
   }
 }
 
+function replaceVillageName(value: string) {
+  return value.replaceAll("Desa Sinar Lestari", "Desa Sambilawang");
+}
+
+function migrateProfile(profile: VillageProfile): VillageProfile {
+  return {
+    ...profile,
+    name: replaceVillageName(profile.name),
+    description: replaceVillageName(profile.description),
+    profile: replaceVillageName(profile.profile),
+    visionMission: replaceVillageName(profile.visionMission),
+  };
+}
+
+function migrateHistory(history: VillageHistory): VillageHistory {
+  return {
+    ...history,
+    title: replaceVillageName(history.title),
+    story: replaceVillageName(history.story),
+    development: replaceVillageName(history.development),
+  };
+}
+
 export function AppProvider({
   children,
   initialIsAdmin,
@@ -68,8 +91,8 @@ export function AppProvider({
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setProfile(readJson<VillageProfile>(STORAGE_KEYS.profile, defaultVillageProfile));
-      setHistory(readJson<VillageHistory>(STORAGE_KEYS.history, defaultVillageHistory));
+      setProfile(migrateProfile(readJson<VillageProfile>(STORAGE_KEYS.profile, defaultVillageProfile)));
+      setHistory(migrateHistory(readJson<VillageHistory>(STORAGE_KEYS.history, defaultVillageHistory)));
       setEvents(sortEvents(readJson<VillageEvent[]>(STORAGE_KEYS.events, defaultVillageEvents)));
     }, 0);
 
@@ -103,8 +126,28 @@ export function AppProvider({
 
     void syncEvents();
 
+    const intervalId = window.setInterval(() => {
+      void syncEvents();
+    }, 30_000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void syncEvents();
+      }
+    };
+
+    const handleWindowFocus = () => {
+      void syncEvents();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleWindowFocus);
+
     return () => {
       cancelled = true;
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleWindowFocus);
     };
   }, []);
 

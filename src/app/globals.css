@@ -1,47 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+:root {
+  --color-primary: #4a5e2a;
+  --color-primary-dark: #38471f;
+  --color-secondary: #c8d6aa;
+  --color-surface: #f4e9d7;
+  --color-bg: #fdfbf6;
+  --color-text-dark: #2b301f;
+  --color-text-muted: #6b715c;
+  --color-border: #dcd3bc;
+  --color-warning: #d98a2b;
+}
+
 @theme inline {
-  --color-primary: #4A5E2A;
-  --color-primary-hover: #3D4E22;
-  --color-secondary: #C8D6AA;
-  --color-secondary-hover: #B8C89A;
-  --color-surface: #F5F2EC;
-  --color-surface-hover: #EBE6DE;
-  --color-on-primary: #FFFFFF;
-  --color-on-secondary: #2C3A1A;
-  --color-on-surface: #2C3A1A;
-  --color-border: #D8D3CB;
-  --color-border-light: #E6E2DA;
-  --font-serif: var(--font-serif);
-  --font-sans: var(--font-sans);
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   min-height: 100vh;
-  background: #FBF9F6;
-  color: #2C3A1A;
-  font-family: var(--font-sans), sans-serif;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
 }
-
-* {
-  box-sizing: border-box;
-}
-
-::selection {
-  background: rgba(74, 94, 42, 0.2);
-  color: #2C3A1A;
-}
-
-a {
-  text-decoration: none;
-}
-
-button,
-input,
-textarea {
-  font: inherit;
-}
+a { text-decoration: none; }
+button, input, textarea { font: inherit; }
+::selection { background: var(--color-secondary); color: var(--color-text-dark); }

@@ -1,4 +1,10 @@
-import { defaultVillageEvents, sortEvents, type VillageEvent } from "./village-data";
+import {
+  adminDataSources,
+  defaultVillageEvents,
+  sortEvents,
+  type CalendarEventType,
+  type VillageEvent,
+} from "./village-data";
 
 function parseCsvLine(line: string) {
   const cells: string[] = [];
@@ -36,7 +42,36 @@ function normalizeHeader(value: string) {
   return value.trim().toLowerCase();
 }
 
-export function parseEventsCsv(csvText: string): VillageEvent[] {
+const calendarEventTypes = new Set<CalendarEventType>([
+  "Pernikahan",
+  "Kelahiran",
+  "Kematian",
+  "Perpindahan Keluar",
+  "Warga Baru",
+]);
+
+function findHeaderIndex(headers: string[], candidates: string[]) {
+  for (const candidate of candidates) {
+    const index = headers.findIndex((header) => header === normalizeHeader(candidate));
+    if (index >= 0) {
+      return index;
+    }
+  }
+
+  return -1;
+}
+
+function buildSpreadsheetCsvUrl(spreadsheetUrl: string) {
+  const match = spreadsheetUrl.match(/\/spreadsheets\/d\/([^/]+)/);
+
+  if (!match) {
+    return spreadsheetUrl;
+  }
+
+  return `https://docs.google.com/spreadsheets/d/${match[1]}/export?format=csv&gid=0`;
+}
+
+export function parseEventsCsv(csvText: string, fallbackType: CalendarEventType): VillageEvent[] {
   const lines = csvText
     .split(/\r?\n/)
     .map((line) => line.trim())
@@ -49,21 +84,42 @@ export function parseEventsCsv(csvText: string): VillageEvent[] {
   const headers = parseCsvLine(lines[0]).map(normalizeHeader);
   const dateIndex = headers.findIndex((header) => header === "date" || header === "tanggal");
   const typeIndex = headers.findIndex((header) => header === "type" || header === "jenis");
-  const nameIndex = headers.findIndex((header) => header === "name" || header === "nama");
-  const noteIndex = headers.findIndex((header) => header === "note" || header === "keterangan");
+  const nameGroups = [
+    ["nama pasangan", "pasangan"],
+    ["nama suami", "suami"],
+    ["nama istri", "istri"],
+    ["nama", "nama warga", "penduduk"],
+    ["name"],
+  ];
+  const noteIndex = findHeaderIndex(headers, ["note", "keterangan", "catatan", "detail", "notes"]);
 
-  if ([dateIndex, typeIndex, nameIndex, noteIndex].some((index) => index < 0)) {
+  if (dateIndex < 0) {
     return defaultVillageEvents;
   }
+
+  const nameIndices = nameGroups
+    .map((group) => findHeaderIndex(headers, group))
+    .filter((index, position, array) => index >= 0 && array.indexOf(index) === position);
 
   const parsedEvents = lines.slice(1).flatMap((line, lineIndex) => {
     const columns = parseCsvLine(line);
     const date = columns[dateIndex]?.trim();
-    const type = columns[typeIndex]?.trim();
-    const name = columns[nameIndex]?.trim();
+    const parsedType = columns[typeIndex]?.trim();
+    const type = calendarEventTypes.has(parsedType as CalendarEventType)
+      ? (parsedType as CalendarEventType)
+      : fallbackType;
+
+    const namedValues = nameIndices
+      .map((index) => columns[index]?.trim())
+      .filter(Boolean);
+    const name =
+      namedValues.length > 0
+        ? namedValues.join(" & ")
+        : columns.find((value, index) => index !== dateIndex && index !== typeIndex && index !== noteIndex && value?.trim())?.trim() ?? "Data penduduk";
+
     const note = columns[noteIndex]?.trim();
 
-    if (!date || !type || !name) {
+    if (!date || !name) {
       return [];
     }
 
@@ -71,7 +127,7 @@ export function parseEventsCsv(csvText: string): VillageEvent[] {
       {
         id: `${date}-${type}-${name}-${lineIndex}`,
         date,
-        type: type as VillageEvent["type"],
+        type,
         name,
         note: note || "Data diterima dari spreadsheet desa.",
       },
@@ -82,23 +138,38 @@ export function parseEventsCsv(csvText: string): VillageEvent[] {
 }
 
 export async function loadExternalEvents() {
-  const csvUrl = process.env.GOOGLE_SHEET_CSV_URL;
+  const fallbackCsvUrl = process.env.GOOGLE_SHEET_CSV_URL;
+  const sourceUrls = adminDataSources.map((source) => ({
+    csvUrl: buildSpreadsheetCsvUrl(source.spreadsheetUrl),
+    fallbackType: source.eventType,
+  }));
 
-  if (!csvUrl) {
-    return defaultVillageEvents;
+  if (fallbackCsvUrl) {
+    sourceUrls.unshift({ csvUrl: fallbackCsvUrl, fallbackType: "Kematian" });
   }
 
   try {
-    const response = await fetch(csvUrl, {
-      cache: "no-store",
-    });
+    const loadedEvents = await Promise.all(
+      sourceUrls.map(async ({ csvUrl, fallbackType }) => {
+        try {
+          const response = await fetch(csvUrl, {
+            cache: "no-store",
+          });
 
-    if (!response.ok) {
-      return defaultVillageEvents;
-    }
+          if (!response.ok) {
+            return [];
+          }
 
-    const csvText = await response.text();
-    return parseEventsCsv(csvText);
+          const csvText = await response.text();
+          return parseEventsCsv(csvText, fallbackType);
+        } catch {
+          return [];
+        }
+      }),
+    );
+
+    const mergedEvents = loadedEvents.flat();
+    return mergedEvents.length > 0 ? sortEvents(mergedEvents) : defaultVillageEvents;
   } catch {
     return defaultVillageEvents;
   }
