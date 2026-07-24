@@ -122,17 +122,15 @@ export function CalendarView({
                       setIsDetailOpen(true);
                     }
                   }}
-                  className={`min-h-20 rounded-lg border p-2 text-left transition ${
-                    cell.inCurrentMonth
+                  className={`min-h-20 rounded-lg border p-2 text-left transition ${cell.inCurrentMonth
                       ? "border-border bg-white hover:border-primary"
                       : "border-border-light bg-surface/30 text-on-surface/40"
-                  } ${isSelected ? "ring-2 ring-primary" : ""}`}
+                    } ${isSelected ? "ring-2 ring-primary" : ""}`}
                 >
                   <div className="flex items-start justify-between gap-1">
                     <span
-                      className={`text-sm font-semibold ${
-                        isToday ? "text-primary" : "text-on-surface"
-                      }`}
+                      className={`text-sm font-semibold ${isToday ? "text-primary" : "text-on-surface"
+                        }`}
                     >
                       {cell.label}
                     </span>
@@ -159,37 +157,37 @@ export function CalendarView({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-sm font-semibold text-primary/70">
-            Ringkasan Bulan Ini
-          </p>
-          <span className="rounded border border-border bg-white px-2 py-0.5 text-xs font-medium text-on-surface/60">
-            {monthEvents.length} entri
-          </span>
-        </div>
-
-        {monthEvents.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {monthEvents.map((event) => (
-              <div
-                key={event.id}
-                className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm"
-              >
-                <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary">
-                  {event.type}
-                </span>
-                <span className="font-medium text-on-surface">{event.name}</span>
-                <span className="text-xs text-on-surface/50">{event.date}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-3 text-sm text-on-surface/60">
-            Belum ada data untuk bulan yang sedang dibuka.
-          </p>
-        )}
-      </div>
+      {/* <div className="rounded-2xl border border-border bg-surface p-4 sm:p-6"> */}
+      {/*   <div className="flex items-center justify-between gap-4"> */}
+      {/*     <p className="text-sm font-semibold text-primary/70"> */}
+      {/*       Ringkasan Bulan Ini */}
+      {/*     </p> */}
+      {/*     <span className="rounded border border-border bg-white px-2 py-0.5 text-xs font-medium text-on-surface/60"> */}
+      {/*       {monthEvents.length} entri */}
+      {/*     </span> */}
+      {/*   </div> */}
+      {/**/}
+      {/*   {monthEvents.length > 0 ? ( */}
+      {/*     <div className="mt-3 flex flex-wrap gap-2"> */}
+      {/*       {monthEvents.map((event) => ( */}
+      {/*         <div */}
+      {/*           key={event.id} */}
+      {/*           className="flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm" */}
+      {/*         > */}
+      {/*           <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-on-secondary"> */}
+      {/*             {event.type} */}
+      {/*           </span> */}
+      {/*           <span className="font-medium text-on-surface">{event.name}</span> */}
+      {/*           <span className="text-xs text-on-surface/50">{event.date}</span> */}
+      {/*         </div> */}
+      {/*       ))} */}
+      {/*     </div> */}
+      {/*   ) : ( */}
+      {/*     <p className="mt-3 text-sm text-on-surface/60"> */}
+      {/*       Belum ada data untuk bulan yang sedang dibuka. */}
+      {/*     </p> */}
+      {/*   )} */}
+      {/* </div> */}
 
       {isDetailOpen ? (
         <div

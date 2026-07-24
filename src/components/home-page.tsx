@@ -26,23 +26,25 @@ export function HomePage() {
         </p>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-border bg-surface p-5">
-          <p className="text-xs font-semibold text-on-surface/50">Total entri</p>
-          <p className="mt-2 text-3xl font-semibold text-primary">{totalEvents}</p>
-          <p className="mt-1 text-sm text-on-surface/60">Data penduduk pada kalender.</p>
-        </div>
-        <div className="rounded-xl border border-border bg-surface p-5">
-          <p className="text-xs font-semibold text-on-surface/50">Jenis kejadian</p>
-          <p className="mt-2 text-3xl font-semibold text-primary">{activeEventTypes}</p>
-          <p className="mt-1 text-sm text-on-surface/60">Kelahiran, kematian, perpindahan, warga baru.</p>
-        </div>
-        <div className="rounded-xl border border-border bg-surface p-5">
-          <p className="text-xs font-semibold text-on-surface/50">Tercatat ke depan</p>
-          <p className="mt-2 text-3xl font-semibold text-primary">{upcomingEvents}</p>
-          <p className="mt-1 text-sm text-on-surface/60">Entri pada tanggal setelah hari ini.</p>
-        </div>
-      </div>
+      {/* <div className="grid gap-4 sm:grid-cols-3"> */}
+      {/*   <div className="rounded-xl border border-border bg-surface p-5"> */}
+      {/*     <p className="text-xs font-semibold text-on-surface/50">Total entri</p> */}
+      {/*     <p className="mt-2 text-3xl font-semibold text-primary">{totalEvents}</p> */}
+      {/*     <p className="mt-1 text-sm text-on-surface/60">Data penduduk pada kalender.</p> */}
+      {/*   </div> */}
+      {/*   <div className="rounded-xl border border-border bg-surface p-5"> */}
+      {/*     <p className="text-xs font-semibold text-on-surface/50">Jenis kejadian</p> */}
+      {/*     <p className="mt-2 text-3xl font-semibold text-primary">{activeEventTypes}</p> */}
+      {/*     <p className="mt-1 text-sm text-on-surface/60">Kelahiran, kematian, perpindahan, warga baru.</p> */}
+      {/*   </div> */}
+      {/*   <div className="rounded-xl border border-border bg-surface p-5"> */}
+      {/*     <p className="text-xs font-semibold text-on-surface/50">Tercatat ke depan</p> */}
+      {/*     <p className="mt-2 text-3xl font-semibold text-primary">{upcomingEvents}</p> */}
+      {/*     <p className="mt-1 text-sm text-on-surface/60">Entri pada tanggal setelah hari ini.</p> */}
+      {/*   </div> */}
+      {/* </div> */}
+
+      <CalendarView events={events} isAdmin={isAdmin} />
 
       <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-secondary px-5 py-4">
         <p className="text-sm font-semibold text-on-secondary">
@@ -57,8 +59,6 @@ export function HomePage() {
           Buka Form Input
         </a>
       </div>
-
-      <CalendarView events={events} isAdmin={isAdmin} />
     </div>
   );
 }
