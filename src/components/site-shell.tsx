@@ -17,22 +17,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const { isAdmin } = useAppState();
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden text-slate-100">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(20,184,166,0.24),_transparent_36%),radial-gradient(circle_at_top_right,_rgba(250,204,21,0.16),_transparent_28%),linear-gradient(180deg,_rgba(7,11,20,1),_rgba(8,15,28,1)_42%,_rgba(10,17,34,1))]" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-72 bg-[linear-gradient(90deg,_rgba(255,255,255,0.05),_transparent_45%,_rgba(255,255,255,0.03))] opacity-40 blur-3xl" />
-
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-20 border-b border-border bg-primary">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-emerald-300/80">
+            <p className="text-xs uppercase tracking-[0.3em] text-on-primary/70">
               Sistem Pendataan Penduduk Desa
             </p>
-            <Link href="/" className="mt-1 block text-xl font-semibold tracking-tight text-white">
+            <Link href="/" className="mt-1 block text-xl font-semibold tracking-tight text-on-primary">
               Kalender Digital Desa
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 p-1 shadow-lg shadow-black/20 md:flex">
+          <nav className="hidden items-center gap-1 md:flex">
             {navigation.map((item) => {
               const active = pathname === item.href;
 
@@ -40,10 +37,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  className={`rounded-md px-4 py-2 text-sm font-semibold transition ${
                     active
-                      ? "bg-emerald-400 text-slate-950"
-                      : "text-slate-200 hover:bg-white/10 hover:text-white"
+                      ? "bg-secondary text-on-secondary"
+                      : "text-on-primary/80 hover:bg-secondary hover:text-on-secondary"
                   }`}
                 >
                   {item.label}
@@ -54,11 +51,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
           <div className="flex items-center gap-3">
             {isAdmin ? (
-              <div className="hidden items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs font-semibold text-emerald-200 sm:flex">
+              <div className="hidden items-center gap-2 rounded-md border border-on-primary/20 bg-secondary px-3 py-2 text-xs font-semibold text-on-secondary sm:flex">
                 Mode admin aktif
               </div>
             ) : (
-              <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 sm:flex">
+              <div className="hidden items-center gap-2 rounded-md border border-on-primary/20 bg-surface px-3 py-2 text-xs font-medium text-on-surface sm:flex">
                 Akses publik
               </div>
             )}
@@ -67,7 +64,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <form action="/api/auth/logout" method="post">
                 <button
                   type="submit"
-                  className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15"
+                  className="rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
                 >
                   Logout
                 </button>
@@ -75,7 +72,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ) : (
               <Link
                 href="/login"
-                className="rounded-full bg-emerald-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-300"
+                className="rounded-md bg-secondary px-4 py-2 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
               >
                 Login
               </Link>
@@ -88,8 +85,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-white/10 bg-slate-950/60">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-slate-300 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <footer className="border-t border-on-primary/20 bg-primary">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-on-primary/80 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <p>
             Dibangun untuk mendukung pendataan berbasis kalender dan memudahkan warga mengakses informasi kependudukan.
           </p>
@@ -98,7 +95,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               href={googleFormUrl}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-white/10 px-4 py-2 transition hover:bg-white/10"
+              className="rounded-md border border-on-primary/30 px-4 py-2 transition hover:bg-surface hover:text-on-surface"
             >
               Google Form Input Data
             </a>
@@ -106,7 +103,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               href={googleSpreadsheetUrl}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-white/10 px-4 py-2 transition hover:bg-white/10"
+              className="rounded-md border border-on-primary/30 px-4 py-2 transition hover:bg-surface hover:text-on-surface"
             >
               Spreadsheet Data
             </a>

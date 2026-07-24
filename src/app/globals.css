@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
-:root {
-  --background: #07111f;
-  --foreground: #f8fafc;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #4A5E2A;
+  --color-primary-hover: #3D4E22;
+  --color-secondary: #C8D6AA;
+  --color-secondary-hover: #B8C89A;
+  --color-surface: #F4E9D7;
+  --color-surface-hover: #EADDC8;
+  --color-on-primary: #FFFFFF;
+  --color-on-secondary: #2C3A1A;
+  --color-on-surface: #2C3A1A;
+  --color-border: #D4C9B4;
+  --color-border-light: #E5DCCB;
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
 }
 
 html {
@@ -18,12 +22,9 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top, rgba(20, 184, 166, 0.18), transparent 34%),
-    radial-gradient(circle at 80% 0%, rgba(250, 204, 21, 0.12), transparent 24%),
-    linear-gradient(180deg, #07111f 0%, #07111f 35%, #081427 100%);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  background: #FDFBF7;
+  color: #2C3A1A;
+  font-family: var(--font-sans), sans-serif;
 }
 
 * {
@@ -31,12 +32,8 @@ body {
 }
 
 ::selection {
-  background: rgba(52, 211, 153, 0.35);
-  color: #ffffff;
-}
-
-body {
-  color: var(--foreground);
+  background: rgba(74, 94, 42, 0.2);
+  color: #2C3A1A;
 }
 
 a {
