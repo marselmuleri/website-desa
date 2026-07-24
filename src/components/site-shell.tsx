@@ -53,18 +53,24 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <form action="/api/auth/logout" method="post">
                   <button
                     type="submit"
-                    className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+                    className="group rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
                   >
-                    Logout
+                    <span className="inline-flex items-center gap-1">
+                      <span className="text-base">👤</span>
+                      <span className="overflow-hidden whitespace-nowrap transition-all duration-300 max-w-0 group-hover:max-w-16">Logout</span>
+                    </span>
                   </button>
                 </form>
               </>
             ) : (
               <Link
                 href="/login"
-                className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
+                className="group rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-on-secondary transition hover:bg-secondary-hover"
               >
-                Login
+                <span className="inline-flex items-center gap-1">
+                  <span className="text-base">👤</span>
+                  <span className="overflow-hidden whitespace-nowrap transition-all duration-300 max-w-0 group-hover:max-w-12">Login</span>
+                </span>
               </Link>
             )}
           </div>
