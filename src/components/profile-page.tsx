@@ -72,7 +72,7 @@ export function ProfilePage() {
       )}
 
       {editing ? (
-        /* STATE: FORM EDIT  */
+        /*  FORM EDIT  */
         <div className="max-w-4xl mx-auto pt-6">
           <div className="rounded-[24px] border border-[#dcd3bc] bg-white p-6 shadow-[0_10px_30px_rgba(74,94,42,.08)]">
             <div className="flex items-center gap-3 mb-6">

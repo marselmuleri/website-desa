@@ -12,13 +12,22 @@ const eventTone: Record<VillageEvent["type"], { dot: string; badge: string }> = 
   "Warga Baru": { dot: "bg-[#4a5e2a]", badge: "bg-[#c8d6aa] text-[#2b301f]" },
 };
 
+const EVENTS_PER_PAGE = 6;
+
 export function CalendarView({ events, isAdmin }: { events: VillageEvent[]; isAdmin: boolean }) {
   const [selectedDate, setSelectedDate] = useState(() => formatIsoDate(new Date()));
   const [monthAnchor, setMonthAnchor] = useState(() => new Date());
+  const [currentPage, setCurrentPage] = useState(1);
   const monthCells = useMemo(() => buildMonthGrid(monthAnchor), [monthAnchor]);
   const groupedEvents = useMemo(() => groupEventsByDate(events), [events]);
   const selectedEvents = groupedEvents[selectedDate] ?? [];
+  const totalPages = Math.max(1, Math.ceil(selectedEvents.length / EVENTS_PER_PAGE));
+  const paginatedEvents = selectedEvents.slice((currentPage - 1) * EVENTS_PER_PAGE, currentPage * EVENTS_PER_PAGE);
   const moveMonth = (offset: number) => setMonthAnchor((current) => new Date(current.getFullYear(), current.getMonth() + offset, 1));
+  const handleSelectDate = (isoDate: string) => {
+    setSelectedDate(isoDate);
+    setCurrentPage(1);
+  };
 
   return (
     <section aria-labelledby="calendar-title" className="grid gap-6 xl:grid-cols-[1.55fr_0.8fr]">
@@ -83,15 +92,19 @@ export function CalendarView({ events, isAdmin }: { events: VillageEvent[]; isAd
                   key={cell.isoDate ?? `empty-${cell.label}`}
                   type="button"
                   disabled={!cell.isoDate}
-                  onClick={() => cell.isoDate && setSelectedDate(cell.isoDate)}
+                  onClick={() => cell.isoDate && handleSelectDate(cell.isoDate)}
                   aria-label={cell.isoDate ? `${formatDisplayDate(cell.isoDate)}, ${cellEvents.length} peristiwa` : undefined}
-                  className={`min-h-14 rounded-xl p-1.5 text-left transition focus-visible:outline-2 focus-visible:outline-[#4a5e2a] sm:min-h-20 sm:p-2 ${cell.inCurrentMonth ? "bg-white hover:bg-[#c8d6aa]" : "bg-white/45 text-[#6b715c]"} ${selected ? "bg-[#4a5e2a] text-white hover:bg-[#4a5e2a]" : "text-[#2b301f]"}`}
+                  className={`min-h-14 rounded-xl border-2 p-1.5 text-left transition focus-visible:outline-2 focus-visible:outline-[#4a5e2a] sm:min-h-20 sm:p-2 ${
+                    cell.inCurrentMonth ? "bg-white hover:bg-[#c8d6aa]" : "bg-white/45 text-[#6b715c]"
+                  } ${selected ? "border-[#4a5e2a]" : "border-transparent"} text-[#2b301f]`}
                 >
-                  <span className={`text-xs font-bold sm:text-sm ${!selected && cell.isoDate && isSameDay(cell.isoDate, new Date()) ? "text-[#4a5e2a] underline" : ""}`}>{cell.label}</span>
+                  <span className={`text-xs font-bold sm:text-sm ${cell.isoDate && isSameDay(cell.isoDate, new Date()) ? "text-[#4a5e2a] underline" : ""}`}>
+                    {cell.label}
+                  </span>
                   {cellEvents.length ? (
                     <span className="mt-2 flex flex-wrap gap-1" aria-hidden="true">
                       {[...new Set(cellEvents.map((item) => item.type))].slice(0, 3).map((type) => (
-                        <i key={type} className={`h-1.5 w-1.5 rounded-full ${selected ? "bg-white" : eventTone[type].dot}`} />
+                        <i key={type} className={`h-1.5 w-1.5 rounded-full ${eventTone[type].dot}`} />
                       ))}
                     </span>
                   ) : null}
@@ -106,12 +119,12 @@ export function CalendarView({ events, isAdmin }: { events: VillageEvent[]; isAd
           <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#d98a2b]" /> Perpindahan</span>
         </div>
       </div>
-      <aside className="rounded-[24px] border border-[#dcd3bc] bg-white p-5 shadow-[0_10px_30px_rgba(74,94,42,0.08)] sm:p-6">
+      <aside className="flex flex-col rounded-[24px] border border-[#dcd3bc] bg-white p-5 shadow-[0_10px_30px_rgba(74,94,42,0.08)] sm:p-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#4a5e2a]">Detail Tanggal</p>
         <h3 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold text-[#2b301f]">{formatDisplayDate(selectedDate)}</h3>
         <p className="mt-3 text-sm leading-6 text-[#6b715c]">{selectedEvents.length ? "Berikut peristiwa yang dicatat pada tanggal ini." : "Belum ada peristiwa kependudukan pada tanggal ini."}</p>
-        <div className="mt-6 space-y-3">
-          {selectedEvents.map((event) => (
+        <div className="mt-6 flex-1 space-y-3">
+          {paginatedEvents.map((event) => (
             <article key={event.id} className="rounded-2xl border border-[#dcd3bc] bg-[#fdfbf6] p-4">
               <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${eventTone[event.type].badge}`}>{event.type}</span>
               <h4 className="mt-3 font-semibold text-[#2b301f]">{event.name}</h4>
@@ -119,6 +132,43 @@ export function CalendarView({ events, isAdmin }: { events: VillageEvent[]; isAd
             </article>
           ))}
         </div>
+        {selectedEvents.length > EVENTS_PER_PAGE ? (
+          <nav aria-label="Navigasi halaman peristiwa" className="mt-auto flex flex-wrap items-center justify-center gap-2 pt-5">
+            <button
+              type="button"
+              onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+              disabled={currentPage === 1}
+              aria-label="Halaman sebelumnya"
+              className="rounded-lg border border-[#dcd3bc] bg-white px-2.5 py-1.5 text-xs font-bold text-[#4a5e2a] transition hover:bg-[#c8d6aa] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ‹
+            </button>
+            {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
+              <button
+                key={page}
+                type="button"
+                onClick={() => setCurrentPage(page)}
+                aria-current={page === currentPage ? "page" : undefined}
+                className={`h-8 min-w-8 rounded-lg px-2 text-xs font-bold transition ${
+                  page === currentPage
+                    ? "bg-[#4a5e2a] text-white"
+                    : "border border-[#dcd3bc] bg-white text-[#4a5e2a] hover:bg-[#c8d6aa]"
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+              disabled={currentPage === totalPages}
+              aria-label="Halaman berikutnya"
+              className="rounded-lg border border-[#dcd3bc] bg-white px-2.5 py-1.5 text-xs font-bold text-[#4a5e2a] transition hover:bg-[#c8d6aa] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ›
+            </button>
+          </nav>
+        ) : null}
       </aside>
     </section>
   );
