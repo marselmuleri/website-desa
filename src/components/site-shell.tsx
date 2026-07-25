@@ -30,10 +30,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          {isAdmin ? (
+          {isAdmin && (
             <form action="/api/auth/logout" method="post"><button className="rounded-full border border-white px-4 py-2 text-sm font-bold transition hover:bg-white hover:text-[#4a5e2a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Logout</button></form>
-          ) : (
-            <Link href="/login" className="rounded-full border border-white px-4 py-2 text-sm font-bold transition hover:bg-white hover:text-[#4a5e2a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Login Admin</Link>
           )}
         </div>
       </header>
