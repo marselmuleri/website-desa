@@ -20,6 +20,8 @@ export interface VillageProfile {
   profile: string;
   visionMission: string;
   logoUrl?: string;
+  visionPoints: string[];
+  missionPoints: string[];
 }
 
 export interface VillageHistory {
@@ -92,11 +94,26 @@ export const defaultVillageProfile: VillageProfile = {
   name: "Desa Sambilawang",
   tagline: "Kalender digital pendataan penduduk yang rapi, cepat, dan mudah diakses.",
   description:
-    "Sistem ini mendigitalisasi pencatatan kependudukan yang sebelumnya ditempel pada kalender fisik, sehingga perangkat desa dapat memantau kejadian penting berdasarkan tanggal secara terstruktur.",
+    "Website Desa Sambilawang merupakan media informasi dan layanan digital yang dikelola oleh Pemerintah Desa Sambilawang, Kecamatan Trangkil, Kabupaten Pati, Provinsi Jawa Tengah.",
   profile:
     "Desa Sambilawang adalah desa yang mengutamakan pelayanan penduduk berbasis data. Website ini dipakai sebagai pusat informasi tanggalan kejadian kependudukan, bukan sekadar website profil biasa.",
   visionMission:
-    "Visi: mewujudkan administrasi desa yang tertib, transparan, dan responsif.\n\nMisi: memudahkan pendataan pernikahan, kematian, dan perpindahan; menyajikan data berdasarkan tanggal; serta memberi ruang pengelolaan profil dan sejarah desa tanpa mengubah kode program.",
+    "Perubahan dan pembaruan merupakan komitmen Pemerintah Desa Sambilawang untuk terus meningkatkan kualitas penyelenggaraan pemerintahan dan pelayanan kepada masyarakat.\n\nVisi ini diwujudkan melalui transformasi dari kondisi yang baik menjadi lebih baik, dari sikap pesimis menuju sikap optimis, serta dari budaya kerja individu menjadi kerja tim yang solid, profesional, dan berwawasan.",
+  visionPoints: [
+    "Membangun organisasi pemerintahan desa yang tangguh, profesional, dan berintegritas.",
+    "Menyelenggarakan tata kelola pemerintahan yang transparan, objektif, normatif, serta menjunjung tinggi nilai gotong royong, asah, asih, dan asuh.",
+    "Mewujudkan pelayanan yang agamis, religius, akuntabel, aman, cepat, optimis, unggul, dan berdaya guna.",
+    "Mengoptimalkan pengelolaan potensi sumber daya alam dan sumber daya manusia sebagai modal pembangunan desa.",
+    "Menghadapi berbagai peluang dan tantangan pembangunan secara adaptif melalui pemerintahan yang semakin baik demi terwujudnya kesejahteraan masyarakat Desa Sambilawang."
+  ],
+  missionPoints: [
+    "Mengoptimalkan kinerja perangkat desa sesuai tugas dan fungsinya demi memberikan pelayanan yang prima kepada masyarakat.",
+    "Memperkuat koordinasi dan sinergi dengan seluruh mitra kerja.",
+    "Mengembangkan kualitas sumber daya manusia serta mengelola potensi sumber daya alam secara berkelanjutan.",
+    "Meningkatkan kapasitas kelembagaan desa agar semakin profesional dan mandiri.",
+    "Mendorong partisipasi aktif masyarakat dalam setiap proses pembangunan desa.",
+    "Menyelenggarakan pembangunan yang jujur, transparan, akuntabel, dan dapat dipertanggungjawabkan."
+  ]
 };
 
 export const defaultVillageHistory: VillageHistory = {
