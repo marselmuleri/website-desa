@@ -26,6 +26,8 @@ const STORAGE_KEYS = {
 
 const LEGACY_HISTORY_STORY =
   "Desa Sambilawang tumbuh dari permukiman agraris yang berkembang di sekitar jalur perdagangan lokal. Seiring bertambahnya penduduk, kebutuhan administrasi menjadi lebih kompleks dan memerlukan sistem pendataan yang lebih tertib.";
+const LEGACY_HISTORY_DEVELOPMENT =
+  "Dalam beberapa dekade terakhir, desa berkembang melalui perbaikan jalan lingkungan, penguatan layanan kependudukan, dan pembaruan sarana informasi. Digitalisasi kalender penduduk menjadi langkah lanjutan untuk menjaga akurasi data dan memudahkan akses informasi bagi warga maupun perangkat desa.";
 
 interface AppState {
   isAdmin: boolean;
@@ -79,7 +81,10 @@ function migrateHistory(history: VillageHistory): VillageHistory {
       history.story === LEGACY_HISTORY_STORY
         ? defaultVillageHistory.story
         : replaceVillageName(history.story),
-    development: replaceVillageName(history.development),
+    development:
+      history.development === LEGACY_HISTORY_DEVELOPMENT
+        ? defaultVillageHistory.development
+        : replaceVillageName(history.development),
   };
 }
 
