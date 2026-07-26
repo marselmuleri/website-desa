@@ -119,9 +119,9 @@ export const defaultVillageProfile: VillageProfile = {
 export const defaultVillageHistory: VillageHistory = {
   title: "Sejarah Singkat Desa Sambilawang",
   story:
-    "Desa Sambilawang tumbuh dari permukiman agraris yang berkembang di sekitar jalur perdagangan lokal. Seiring bertambahnya penduduk, kebutuhan administrasi menjadi lebih kompleks dan memerlukan sistem pendataan yang lebih tertib.",
+    "Desa Sambilawang merupakan salah satu desa di Kecamatan Trangkil, Kabupaten Pati, Provinsi Jawa Tengah. Sejarah asal-usul desa ini diwariskan melalui cerita rakyat yang berkembang secara turun-temurun di tengah masyarakat. Konon, pada suatu masa datang seorang tokoh bijaksana yang singgah di sebuah pedukuhan yang kemudian berkembang menjadi Desa Sambilawang. Saat bertamu ke rumah seorang warga, sang tokoh melihat pemilik rumah sedang \"nyambi nggawe lawang\" (membuat pintu sambil tetap menerima tamu). Meskipun sedang bekerja, tuan rumah tetap menyambut tamunya dengan ramah dan penuh hormat. Sikap tersebut mencerminkan etos kerja yang tinggi tanpa mengabaikan nilai kesopanan dan keramahan.\n\nDari peristiwa tersebut diyakini lahir nama Sambilawang, yang berasal dari ungkapan \"nyambi nggawe lawang\". Hingga kini, nama tersebut menjadi simbol karakter masyarakat Desa Sambilawang yang menjunjung tinggi kerja keras, keramahan, dan semangat gotong royong.",
   development:
-    "Dalam beberapa dekade terakhir, desa berkembang melalui perbaikan jalan lingkungan, penguatan layanan kependudukan, dan pembaruan sarana informasi. Digitalisasi kalender penduduk menjadi langkah lanjutan untuk menjaga akurasi data dan memudahkan akses informasi bagi warga maupun perangkat desa.",
+    "Dalam beberapa dekade terakhir, desa berkembang melalui pengembangan usaha lokal, pemanfaatan kekayaannya desa, penguatan layanan kependudukan, dan pembaruan sarana informasi. Digitalisasi kalender penduduk menjadi langkah lanjutan untuk menjaga akurasi data dan memudahkan akses informasi bagi warga maupun perangkat desa.",
 };
 
 export const defaultVillageEvents: VillageEvent[] = [
