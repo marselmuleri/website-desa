@@ -37,13 +37,13 @@ export function ProfilePage() {
   };
 
   const perangkatDesa = [
-    { title: "Sekretaris Desa", name: "Ali Mukti", phone: "0812-2345-6789" },
-    { title: "Kaur Keuangan", name: "Suntari", phone: "0821-3456-7890" },
-    { title: "Kaur Pemerintahan", name: "Saiful Anwar", phone: "0813-4567-8901" },
-    { title: "Kaur Umum", name: "Nor Kholis", phone: "0822-5678-9012" },
-    { title: "Kaur Kesejahteraan Rakyat", name: "Fathur Rohman", phone: "0815-6789-0123" },
-    { title: "Kaur Pembangunan", name: "Sulhadi", phone: "0823-7890-1234" },
-    { title: "Kaur Pemberdayaan Masyarakat", name: "Moh. Wahyudi", phone: "0816-8901-2345" },
+    { title: "Sekretaris Desa", name: "Ali Mukti", phone: "0813-3779-1727" },
+    { title: "Kaur Keuangan", name: "Suntari", phone: "0822-2570-0243" },
+    { title: "Kaur Pemerintahan", name: "Saiful Anwar", phone: "0895-6345-22205" },
+    { title: "Kaur Administrasi & Tata Usaha", name: "Nur Kholis", phone: "0822-8572-8755" },
+    { title: "Kaur Kesejahteraan Rakyat", name: "Syamsul Hadi", phone: "0853-2632-3751" },
+    { title: "Kaur Perencanaan", name: "Mohammad Wahyudi", phone: "0812-2839-9384" },
+    { title: "Staf Kepala Seksi Pelayanan", name: "Moh. Wahyudi", phone: "0816-8901-2345" },
   ];
 
   const currentVisionPoints = profile.visionPoints || [];
@@ -70,7 +70,7 @@ export function ProfilePage() {
           {notice}
         </div>
       )}
-
+      
       {editing ? (
         /*  FORM EDIT  */
         <div className="max-w-4xl mx-auto pt-6">
@@ -92,8 +92,7 @@ export function ProfilePage() {
               <Field label="Paragraf Pengantar Visi & Misi">
                 <textarea rows={4} value={draft.visionMission} onChange={e => setDraft({...draft, visionMission: e.target.value})} />
               </Field>
-              
-               
+                           
               <Field label="Poin Visi (Setiap baris baru / Enter akan menjadi poin nomor terpisah)">
                 <textarea 
                   rows={6} 
@@ -141,9 +140,9 @@ export function ProfilePage() {
             </div>
 
             <div className="w-full md:w-[45%] lg:w-[40%] relative min-h-[300px] md:min-h-full">
-              <div className="hidden md:block absolute top-0 left-[-2px] bottom-0 w-24 bg-[#f4e9d7] [clip-path:polygon(0_0,100%_0,0_100%)] z-10"></div>
+              
               <img 
-                src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?q=80&w=1600&auto=format&fit=crop" 
+                src="/GapuraDesa.jpeg" 
                 alt="Kantor Desa Sambilawang" 
                 className="absolute inset-0 w-full h-full object-cover"
               />
@@ -256,7 +255,7 @@ export function ProfilePage() {
                 <p className="text-xl font-bold text-[#4a5e2a] mb-4">Misi Desa</p>
                 <div className="mt-3 whitespace-pre-line leading-7 text-[#2b301f]">
                   <p className="mb-6">
-                    Untuk mewujudkan visi tersebut, Pemerintah Desa Sambilawang berkomitmen untuk:
+                    Untuk mewujudkan misi tersebut, Pemerintah Desa Sambilawang berkomitmen untuk:
                   </p>
 
                   <ul className="space-y-4">
