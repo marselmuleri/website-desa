@@ -86,8 +86,8 @@ export const googleSpreadsheetUrl =
   process.env.NEXT_PUBLIC_GOOGLE_SPREADSHEET_URL ?? adminDataSources[0].spreadsheetUrl;
 
 export const adminCredentials = {
-  username: process.env.ADMIN_USERNAME ?? "admin",
-  password: process.env.ADMIN_PASSWORD ?? "desa123",
+  username: process.env.ADMIN_USERNAME,
+  password: process.env.ADMIN_PASSWORD,
 };
 
 export const defaultVillageProfile: VillageProfile = {
