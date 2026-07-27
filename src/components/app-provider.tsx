@@ -9,6 +9,7 @@ import {
   type VillageHistory,
   type VillageProfile,
 } from "@/lib/village-data";
+import { villageNews, type VillageNewsArticle } from "@/lib/village-news";
 import {
   createContext,
   useContext,
@@ -22,6 +23,7 @@ const STORAGE_KEYS = {
   profile: "website-desa-profile",
   history: "website-desa-history",
   events: "website-desa-events",
+  news: "website-desa-news",
 };
 
 const LEGACY_HISTORY_STORY =
@@ -34,9 +36,11 @@ interface AppState {
   profile: VillageProfile;
   history: VillageHistory;
   events: VillageEvent[];
+  news: VillageNewsArticle[];
   updateProfile: (nextProfile: VillageProfile) => void;
   updateHistory: (nextHistory: VillageHistory) => void;
   updateEvents: (nextEvents: VillageEvent[]) => void;
+  updateNews: (nextNews: VillageNewsArticle[]) => void;
   resetData: () => void;
 }
 
@@ -99,6 +103,7 @@ export function AppProvider({
   const [profile, setProfile] = useState<VillageProfile>(defaultVillageProfile);
   const [history, setHistory] = useState<VillageHistory>(defaultVillageHistory);
   const [events, setEvents] = useState<VillageEvent[]>(defaultVillageEvents);
+  const [news, setNews] = useState<VillageNewsArticle[]>(villageNews);
   const [hasLoadedLocalData, setHasLoadedLocalData] = useState(false);
 
   useEffect(() => {
@@ -106,6 +111,7 @@ export function AppProvider({
       setProfile(migrateProfile(readJson<VillageProfile>(STORAGE_KEYS.profile, defaultVillageProfile)));
       setHistory(migrateHistory(readJson<VillageHistory>(STORAGE_KEYS.history, defaultVillageHistory)));
       setEvents(sortEvents(readJson<VillageEvent[]>(STORAGE_KEYS.events, defaultVillageEvents)));
+      setNews(readJson<VillageNewsArticle[]>(STORAGE_KEYS.news, villageNews));
       setHasLoadedLocalData(true);
     }, 0);
 
@@ -188,22 +194,30 @@ export function AppProvider({
     window.localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(events));
   }, [events, hasLoadedLocalData]);
 
+  useEffect(() => {
+    if (!hasLoadedLocalData) return;
+    window.localStorage.setItem(STORAGE_KEYS.news, JSON.stringify(news));
+  }, [hasLoadedLocalData, news]);
+
   const value = useMemo<AppState>(
     () => ({
       isAdmin,
       profile,
       history,
       events,
+      news,
       updateProfile: (nextProfile: VillageProfile) => setProfile(nextProfile),
       updateHistory: (nextHistory: VillageHistory) => setHistory(nextHistory),
       updateEvents: (nextEvents: VillageEvent[]) => setEvents(sortEvents(nextEvents)),
+      updateNews: (nextNews: VillageNewsArticle[]) => setNews(nextNews),
       resetData: () => {
         setProfile(defaultVillageProfile);
         setHistory(defaultVillageHistory);
         setEvents(defaultVillageEvents);
+        setNews(villageNews);
       },
     }),
-    [events, history, isAdmin, profile],
+    [events, history, isAdmin, news, profile],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

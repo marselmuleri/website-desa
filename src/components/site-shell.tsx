@@ -9,6 +9,7 @@ const navigation = [
   { href: "/", label: "Kalender Digital" },
   { href: "/profil-desa", label: "Profil Desa" },
   { href: "/sejarah-desa", label: "Sejarah Desa" },
+  { href: "/berita-desa", label: "Berita Desa" },
 ];
 
 export function SiteShell({ children }: { children: ReactNode }) {
