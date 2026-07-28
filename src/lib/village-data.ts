@@ -77,6 +77,16 @@ export const adminDataSources: AdminDataSource[] = [
     spreadsheetUrl:
       "https://docs.google.com/spreadsheets/d/1WiMRFtPXbCubldGAsZGWNrhurymmFkArrCOI2lXbAI8/edit?usp=sharing",
   },
+  {
+    label: "Data Kelahiran",
+    description: "Form untuk pendataan kelahiran bayi baru di desa.",
+    eventType: "Kelahiran",
+    nameColumns: [["nama bayi"]],
+    noteColumns: ["keterangan", "catatan", "detail", "notes"],
+    formUrl: "https://forms.gle/Z2FvTLze6ypyuNKv5",
+    spreadsheetUrl:
+      "https://docs.google.com/spreadsheets/d/1pSHjgfuf3riLh4NEH9KX3cH29aApe0QlTqfScVKmKco/edit?usp=sharing",
+  },
 ];
 
 export const googleFormUrl =
