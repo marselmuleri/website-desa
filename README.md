@@ -21,7 +21,7 @@ bun install
 bun dev
 ```
 
-Buka http://localhost:3000.
+Buka <http://localhost:3000>.
 
 ## Perintah Tersedia
 
@@ -55,12 +55,6 @@ Contoh baris:
 ```text
 2026-07-15,Kematian,Bapak Ahmad,Almarhum tercatat pukul 07.20 WIB
 ```
-
-## Login Admin
-
-- Akun demo: `admin` / `desa123`
-- Login diproses lewat server dan disimpan sebagai cookie, sehingga tetap bekerja saat dibuka dari alamat IP jaringan lokal.
-- Tombol admin (Input Data, Edit Data, Edit Profil, Edit Sejarah) hanya muncul setelah login.
 
 ## Catatan Data Desa
 
