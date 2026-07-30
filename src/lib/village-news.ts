@@ -1,8 +1,12 @@
+export type ContentBlock =
+  | { type: "text"; text: string }
+  | { type: "image"; src: string; alt: string };
+
 export interface VillageNewsArticle {
   slug: string;
   title: string;
   excerpt: string;
-  content: string[];
+  content: ContentBlock[];
   date: string;
   category: string;
   author: string;
@@ -22,9 +26,18 @@ export const villageNews: VillageNewsArticle[] = [
     imageUrl: "/images/Sambilawang.jpeg",
     imageAlt: "Suasana Desa Sambilawang",
     content: [
-      "Pemerintah Desa Sambilawang bersama warga melaksanakan kerja bakti di sejumlah titik lingkungan desa. Kegiatan ini difokuskan pada pembersihan saluran air, jalan lingkungan, dan area fasilitas umum.",
-      "Warga dari berbagai RT terlihat bekerja sama membawa peralatan kebersihan. Semangat gotong royong tersebut menjadi bagian dari upaya menjaga desa tetap bersih, sehat, dan nyaman untuk seluruh masyarakat.",
-      "Pemerintah desa mengajak warga untuk melanjutkan kebiasaan menjaga kebersihan dari lingkungan rumah masing-masing. Dengan keterlibatan bersama, lingkungan desa diharapkan semakin tertata dan terhindar dari genangan air saat musim hujan.",
+      {
+        type: "text",
+        text: "Pemerintah Desa Sambilawang bersama warga melaksanakan kerja bakti di sejumlah titik lingkungan desa. Kegiatan ini difokuskan pada pembersihan saluran air, jalan lingkungan, dan area fasilitas umum.",
+      },
+      {
+        type: "text",
+        text: "Warga dari berbagai RT terlihat bekerja sama membawa peralatan kebersihan. Semangat gotong royong tersebut menjadi bagian dari upaya menjaga desa tetap bersih, sehat, dan nyaman untuk seluruh masyarakat.",
+      },
+      {
+        type: "text",
+        text: "Pemerintah desa mengajak warga untuk melanjutkan kebiasaan menjaga kebersihan dari lingkungan rumah masing-masing. Dengan keterlibatan bersama, lingkungan desa diharapkan semakin tertata dan terhindar dari genangan air saat musim hujan.",
+      },
     ],
   },
   {
@@ -38,9 +51,18 @@ export const villageNews: VillageNewsArticle[] = [
     imageUrl: "/images/Sambilawang.jpeg",
     imageAlt: "Pemandangan Desa Sambilawang",
     content: [
-      "Kegiatan posyandu rutin bulan Juli di Desa Sambilawang berjalan dengan tertib. Para kader melayani penimbangan balita, pencatatan perkembangan tumbuh kembang, serta konsultasi kesehatan dasar.",
-      "Selain pelayanan untuk balita, kegiatan ini juga menjadi ruang berbagi informasi bagi ibu mengenai pemenuhan gizi keluarga dan pentingnya imunisasi sesuai jadwal.",
-      "Pemerintah desa mengapresiasi peran kader dan masyarakat yang terus mendukung layanan kesehatan di tingkat desa. Warga diimbau untuk hadir secara rutin pada jadwal posyandu berikutnya.",
+      {
+        type: "text",
+        text: "Kegiatan posyandu rutin bulan Juli di Desa Sambilawang berjalan dengan tertib. Para kader melayani penimbangan balita, pencatatan perkembangan tumbuh kembang, serta konsultasi kesehatan dasar.",
+      },
+      {
+        type: "text",
+        text: "Selain pelayanan untuk balita, kegiatan ini juga menjadi ruang berbagi informasi bagi ibu mengenai pemenuhan gizi keluarga dan pentingnya imunisasi sesuai jadwal.",
+      },
+      {
+        type: "text",
+        text: "Pemerintah desa mengapresiasi peran kader dan masyarakat yang terus mendukung layanan kesehatan di tingkat desa. Warga diimbau untuk hadir secara rutin pada jadwal posyandu berikutnya.",
+      },
     ],
   },
   {
@@ -54,9 +76,18 @@ export const villageNews: VillageNewsArticle[] = [
     imageUrl: "/images/Sambilawang.jpeg",
     imageAlt: "Pemandangan Desa Sambilawang",
     content: [
-      "Pemerintah Desa Sambilawang menggelar musyawarah desa untuk menghimpun usulan dan masukan masyarakat. Pertemuan dihadiri oleh perangkat desa, tokoh masyarakat, serta perwakilan warga dari setiap wilayah.",
-      "Berbagai kebutuhan warga dibahas secara terbuka, mulai dari perbaikan sarana lingkungan hingga program pemberdayaan masyarakat. Seluruh usulan dicatat untuk dipertimbangkan sesuai skala prioritas dan kemampuan anggaran.",
-      "Melalui musyawarah ini, pemerintah desa berharap proses pembangunan dapat berjalan transparan dan benar-benar menjawab kebutuhan masyarakat.",
+      {
+        type: "text",
+        text: "Pemerintah Desa Sambilawang menggelar musyawarah desa untuk menghimpun usulan dan masukan masyarakat. Pertemuan dihadiri oleh perangkat desa, tokoh masyarakat, serta perwakilan warga dari setiap wilayah.",
+      },
+      {
+        type: "text",
+        text: "Berbagai kebutuhan warga dibahas secara terbuka, mulai dari perbaikan sarana lingkungan hingga program pemberdayaan masyarakat. Seluruh usulan dicatat untuk dipertimbangkan sesuai skala prioritas dan kemampuan anggaran.",
+      },
+      {
+        type: "text",
+        text: "Melalui musyawarah ini, pemerintah desa berharap proses pembangunan dapat berjalan transparan dan benar-benar menjawab kebutuhan masyarakat.",
+      },
     ],
   },
 ];

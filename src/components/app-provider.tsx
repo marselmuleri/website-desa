@@ -92,6 +92,29 @@ function migrateHistory(history: VillageHistory): VillageHistory {
   };
 }
 
+function migrateNews(
+  articles: VillageNewsArticle[],
+): VillageNewsArticle[] {
+  return articles.map((article) => {
+    if (
+      Array.isArray(article.content) &&
+      article.content.length > 0 &&
+      typeof article.content[0] === "string"
+    ) {
+      return {
+        ...article,
+        content: (article.content as unknown as string[]).map(
+          (text: string) => ({
+            type: "text" as const,
+            text,
+          }),
+        ),
+      };
+    }
+    return article;
+  });
+}
+
 export function AppProvider({
   children,
   initialIsAdmin,
@@ -111,7 +134,11 @@ export function AppProvider({
       setProfile(migrateProfile(readJson<VillageProfile>(STORAGE_KEYS.profile, defaultVillageProfile)));
       setHistory(migrateHistory(readJson<VillageHistory>(STORAGE_KEYS.history, defaultVillageHistory)));
       setEvents(sortEvents(readJson<VillageEvent[]>(STORAGE_KEYS.events, defaultVillageEvents)));
-      setNews(readJson<VillageNewsArticle[]>(STORAGE_KEYS.news, villageNews));
+      setNews(
+        migrateNews(
+          readJson<VillageNewsArticle[]>(STORAGE_KEYS.news, villageNews),
+        ),
+      );
       setHasLoadedLocalData(true);
     }, 0);
 
@@ -196,8 +223,36 @@ export function AppProvider({
 
   useEffect(() => {
     if (!hasLoadedLocalData) return;
-    window.localStorage.setItem(STORAGE_KEYS.news, JSON.stringify(news));
+
+    window.localStorage.setItem(
+      STORAGE_KEYS.news,
+      JSON.stringify(news),
+    );
   }, [hasLoadedLocalData, news]);
+
+  useEffect(() => {
+    if (!hasLoadedLocalData) return;
+
+    const fetchServerNews = async () => {
+      try {
+        const response = await fetch("/api/news", { cache: "no-store" });
+
+        if (!response.ok) return;
+
+        const payload = (await response.json()) as {
+          news?: VillageNewsArticle[];
+        };
+
+        if (Array.isArray(payload.news) && payload.news.length > 0) {
+          setNews(migrateNews(payload.news));
+        }
+      } catch {
+        // Server unavailable — keep local data
+      }
+    };
+
+    void fetchServerNews();
+  }, [hasLoadedLocalData]);
 
   const value = useMemo<AppState>(
     () => ({
@@ -209,12 +264,24 @@ export function AppProvider({
       updateProfile: (nextProfile: VillageProfile) => setProfile(nextProfile),
       updateHistory: (nextHistory: VillageHistory) => setHistory(nextHistory),
       updateEvents: (nextEvents: VillageEvent[]) => setEvents(sortEvents(nextEvents)),
-      updateNews: (nextNews: VillageNewsArticle[]) => setNews(nextNews),
+      updateNews: (nextNews: VillageNewsArticle[]) => {
+        setNews(nextNews);
+        fetch("/api/news", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ articles: nextNews }),
+        }).catch(() => {});
+      },
       resetData: () => {
         setProfile(defaultVillageProfile);
         setHistory(defaultVillageHistory);
         setEvents(defaultVillageEvents);
         setNews(villageNews);
+        fetch("/api/news", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ articles: villageNews }),
+        }).catch(() => {});
       },
     }),
     [events, history, isAdmin, news, profile],
