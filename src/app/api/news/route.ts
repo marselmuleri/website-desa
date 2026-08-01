@@ -66,6 +66,7 @@ export async function POST(request: NextRequest) {
     await put("news-articles.json", JSON.stringify(articles), {
       access: "public",
       addRandomSuffix: false,
+      allowOverwrite: true,
       contentType: "application/json",
     });
 
