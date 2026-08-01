@@ -51,7 +51,7 @@ export function NewsPage() {
       .map((b) => (b.type === "text" ? { ...b, text: b.text.trim() } : b));
     const article = { ...draft, slug, content };
     const isExisting = news.some((item) => item.slug === draft.slug);
-    const synced = await updateNews(
+    const sync = await updateNews(
       isExisting
         ? news.map((item) => (item.slug === draft.slug ? article : item))
         : [article, ...news],
@@ -59,8 +59,10 @@ export function NewsPage() {
     setEditing(false);
     setDraft(null);
     setNotice(
-      !synced
-        ? "Artikel disimpan di perangkat ini, tetapi gagal disinkronkan ke server."
+      !sync.ok
+        ? sync.status
+          ? `Artikel disimpan di perangkat ini, tetapi gagal disinkronkan ke server (HTTP ${sync.status}).`
+          : "Artikel disimpan di perangkat ini, tetapi gagal disinkronkan ke server (jaringan)."
         : isExisting
           ? "Artikel berhasil diperbarui."
           : "Artikel baru berhasil diterbitkan.",

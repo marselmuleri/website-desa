@@ -30,8 +30,11 @@ export async function GET() {
         );
       }
     }
-  } catch {
-    // Vercel Blob unavailable — return null so client falls back to defaults
+  } catch (error) {
+    console.error(
+      "Gagal membaca artikel dari Blob:",
+      error instanceof Error ? error.message : String(error),
+    );
   }
 
   return NextResponse.json(
@@ -70,7 +73,11 @@ export async function POST(request: NextRequest) {
       { success: true },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
-  } catch {
+  } catch (error) {
+    console.error(
+      "Gagal menyimpan artikel ke Blob:",
+      error instanceof Error ? error.message : String(error),
+    );
     return NextResponse.json(
       { error: "Failed to save articles" },
       { status: 500 },

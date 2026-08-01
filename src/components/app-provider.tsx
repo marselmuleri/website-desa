@@ -40,7 +40,7 @@ interface AppState {
   updateProfile: (nextProfile: VillageProfile) => void;
   updateHistory: (nextHistory: VillageHistory) => void;
   updateEvents: (nextEvents: VillageEvent[]) => void;
-  updateNews: (nextNews: VillageNewsArticle[]) => Promise<boolean>;
+  updateNews: (nextNews: VillageNewsArticle[]) => Promise<{ ok: boolean; status: number | null }>;
   resetData: () => void;
 }
 
@@ -298,9 +298,18 @@ export function AppProvider({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ articles: nextNews }),
           });
-          return response.ok;
-        } catch {
-          return false;
+          if (!response.ok) {
+            console.error(
+              "Sinkronisasi artikel gagal:",
+              response.status,
+              response.statusText,
+              await response.text(),
+            );
+          }
+          return { ok: response.ok, status: response.status };
+        } catch (error) {
+          console.error("Sinkronisasi artikel gagal (jaringan):", error);
+          return { ok: false, status: null };
         }
       },
       resetData: () => {
