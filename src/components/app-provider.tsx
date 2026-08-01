@@ -245,7 +245,7 @@ export function AppProvider({
           news?: VillageNewsArticle[];
         };
 
-        if (Array.isArray(payload.news) && payload.news.length > 0) {
+        if (Array.isArray(payload.news)) {
           setNews(migrateNews(payload.news));
         }
       } catch {

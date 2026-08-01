@@ -27,6 +27,7 @@ export function NewsPage() {
   const { isAdmin, news, updateNews } = useAppState();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<VillageNewsArticle | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<VillageNewsArticle | null>(null);
   const [notice, setNotice] = useState("");
 
   const startCreate = () => {
@@ -66,6 +67,20 @@ export function NewsPage() {
         : isExisting
           ? "Artikel berhasil diperbarui."
           : "Artikel baru berhasil diterbitkan.",
+    );
+  };
+
+  const handleDelete = async (article: VillageNewsArticle) => {
+    const sync = await updateNews(
+      news.filter((item) => item.slug !== article.slug),
+    );
+    setConfirmDelete(null);
+    setNotice(
+      !sync.ok
+        ? sync.status
+          ? `Artikel dihapus di perangkat ini, tetapi gagal disinkronkan ke server (HTTP ${sync.status}).`
+          : "Artikel dihapus di perangkat ini, tetapi gagal disinkronkan ke server (jaringan)."
+        : "Artikel berhasil dihapus.",
     );
   };
 
@@ -131,14 +146,7 @@ export function NewsPage() {
             featured
             onEdit={isAdmin ? startEdit : undefined}
             onDelete={
-              isAdmin
-                ? () =>
-                    updateNews(
-                      news.filter(
-                        (item) => item.slug !== featuredArticle.slug,
-                      ),
-                    )
-                : undefined
+              isAdmin ? () => setConfirmDelete(featuredArticle) : undefined
             }
           />
         </section>
@@ -163,17 +171,43 @@ export function NewsPage() {
                 article={article}
                 onEdit={isAdmin ? startEdit : undefined}
                 onDelete={
-                  isAdmin
-                    ? () =>
-                        updateNews(
-                          news.filter((item) => item.slug !== article.slug),
-                        )
-                    : undefined
+                  isAdmin ? () => setConfirmDelete(article) : undefined
                 }
               />
             ))}
           </div>
         </section>
+      )}
+
+      {confirmDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="w-full max-w-md rounded-[24px] border border-[#dcd3bc] bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,.25)]">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-[#4a5e2a]">
+              Konfirmasi
+            </p>
+            <h3 className="mt-2 font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2b301f]">
+              Hapus artikel ini?
+            </h3>
+            <p className="mt-3 text-sm leading-6 text-[#6b715c]">
+              &ldquo;{confirmDelete.title}&rdquo; akan dihapus dari Berita Desa.
+              Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                onClick={() => setConfirmDelete(null)}
+                className="rounded-xl border border-[#4a5e2a] px-4 py-2.5 text-sm font-bold text-[#4a5e2a] transition hover:bg-[#f4e9d7]"
+              >
+                Batal
+              </button>
+              <button
+                onClick={() => void handleDelete(confirmDelete)}
+                className="rounded-xl bg-red-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-red-800"
+              >
+                Hapus
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
