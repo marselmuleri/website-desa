@@ -40,7 +40,7 @@ interface AppState {
   updateProfile: (nextProfile: VillageProfile) => void;
   updateHistory: (nextHistory: VillageHistory) => void;
   updateEvents: (nextEvents: VillageEvent[]) => void;
-  updateNews: (nextNews: VillageNewsArticle[]) => void;
+  updateNews: (nextNews: VillageNewsArticle[]) => Promise<boolean>;
   resetData: () => void;
 }
 
@@ -233,11 +233,13 @@ export function AppProvider({
   useEffect(() => {
     if (!hasLoadedLocalData) return;
 
-    const fetchServerNews = async () => {
+    let cancelled = false;
+
+    const syncNews = async () => {
       try {
         const response = await fetch("/api/news", { cache: "no-store" });
 
-        if (!response.ok) return;
+        if (!response.ok || cancelled) return;
 
         const payload = (await response.json()) as {
           news?: VillageNewsArticle[];
@@ -251,7 +253,31 @@ export function AppProvider({
       }
     };
 
-    void fetchServerNews();
+    void syncNews();
+
+    const intervalId = window.setInterval(() => {
+      void syncNews();
+    }, 30_000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void syncNews();
+      }
+    };
+
+    const handleWindowFocus = () => {
+      void syncNews();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleWindowFocus);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleWindowFocus);
+    };
   }, [hasLoadedLocalData]);
 
   const value = useMemo<AppState>(
@@ -264,13 +290,18 @@ export function AppProvider({
       updateProfile: (nextProfile: VillageProfile) => setProfile(nextProfile),
       updateHistory: (nextHistory: VillageHistory) => setHistory(nextHistory),
       updateEvents: (nextEvents: VillageEvent[]) => setEvents(sortEvents(nextEvents)),
-      updateNews: (nextNews: VillageNewsArticle[]) => {
+      updateNews: async (nextNews: VillageNewsArticle[]) => {
         setNews(nextNews);
-        fetch("/api/news", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ articles: nextNews }),
-        }).catch(() => {});
+        try {
+          const response = await fetch("/api/news", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ articles: nextNews }),
+          });
+          return response.ok;
+        } catch {
+          return false;
+        }
       },
       resetData: () => {
         setProfile(defaultVillageProfile);

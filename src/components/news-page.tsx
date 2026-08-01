@@ -39,7 +39,7 @@ export function NewsPage() {
     setEditing(true);
   };
 
-  const saveArticle = () => {
+  const saveArticle = async () => {
     if (!draft || !draft.title.trim() || !draft.excerpt.trim()) return;
     const hasText = draft.content.some(
       (b) => b.type === "text" && b.text.trim(),
@@ -51,7 +51,7 @@ export function NewsPage() {
       .map((b) => (b.type === "text" ? { ...b, text: b.text.trim() } : b));
     const article = { ...draft, slug, content };
     const isExisting = news.some((item) => item.slug === draft.slug);
-    updateNews(
+    const synced = await updateNews(
       isExisting
         ? news.map((item) => (item.slug === draft.slug ? article : item))
         : [article, ...news],
@@ -59,9 +59,11 @@ export function NewsPage() {
     setEditing(false);
     setDraft(null);
     setNotice(
-      isExisting
-        ? "Artikel berhasil diperbarui."
-        : "Artikel baru berhasil diterbitkan.",
+      !synced
+        ? "Artikel disimpan di perangkat ini, tetapi gagal disinkronkan ke server."
+        : isExisting
+          ? "Artikel berhasil diperbarui."
+          : "Artikel baru berhasil diterbitkan.",
     );
   };
 

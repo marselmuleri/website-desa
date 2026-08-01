@@ -6,26 +6,38 @@ const isBlobConfigured = !!process.env.BLOB_READ_WRITE_TOKEN;
 
 export async function GET() {
   if (!isBlobConfigured) {
-    return NextResponse.json({ news: null }, { status: 200 });
+    return NextResponse.json(
+      { news: null },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   try {
     const { list } = await import("@vercel/blob");
     const { blobs } = await list({ prefix: "news-articles" });
+    const articleBlob = blobs.find(
+      (blob) => blob.pathname === "news-articles.json",
+    );
 
-    if (blobs.length > 0) {
-      const response = await fetch(blobs[0].url, { cache: "no-store" });
+    if (articleBlob) {
+      const response = await fetch(articleBlob.url, { cache: "no-store" });
 
       if (response.ok) {
         const data = (await response.json()) as VillageNewsArticle[];
-        return NextResponse.json({ news: data }, { status: 200 });
+        return NextResponse.json(
+          { news: data },
+          { status: 200, headers: { "Cache-Control": "no-store" } },
+        );
       }
     }
   } catch {
     // Vercel Blob unavailable — return null so client falls back to defaults
   }
 
-  return NextResponse.json({ news: null }, { status: 200 });
+  return NextResponse.json(
+    { news: null },
+    { status: 200, headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 export async function POST(request: NextRequest) {
@@ -54,7 +66,10 @@ export async function POST(request: NextRequest) {
       contentType: "application/json",
     });
 
-    return NextResponse.json({ success: true }, { status: 200 });
+    return NextResponse.json(
+      { success: true },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
     return NextResponse.json(
       { error: "Failed to save articles" },
