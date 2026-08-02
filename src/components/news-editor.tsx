@@ -7,7 +7,9 @@ import {
   type VillageNewsArticle,
 } from "@/lib/village-news";
 
-const MAX_IMAGE_SIZE = 1_500_000;
+const MAX_IMAGE_SIZE = 10_000_000;
+const MAX_IMAGE_DIMENSION = 1600;
+const JPEG_QUALITY = 0.8;
 
 function readImageAsDataURL(
   file: File,
@@ -18,6 +20,44 @@ function readImageAsDataURL(
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+async function compressImage(file: File): Promise<string> {
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file, {
+      imageOrientation: "from-image",
+    });
+  } catch {
+    return readImageAsDataURL(file);
+  }
+
+  const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    bitmap.close();
+    return readImageAsDataURL(file);
+  }
+
+  if (file.type === "image/png") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+  }
+  ctx.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+
+  const compressed = canvas.toDataURL("image/jpeg", JPEG_QUALITY);
+  if (scale === 1 && compressed.length > file.size) {
+    return readImageAsDataURL(file);
+  }
+  return compressed;
 }
 
 function ContentBlockEditor({
@@ -43,9 +83,16 @@ function ContentBlockEditor({
     const file = e.target.files?.[0];
     if (!file || block.type !== "image") return;
     if (!file.type.startsWith("image/")) return;
-    if (file.size > MAX_IMAGE_SIZE) return;
-    const src = await readImageAsDataURL(file);
-    onChange(index, { ...block, src });
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert("Ukuran foto maksimal 10 MB.");
+      return;
+    }
+    try {
+      const src = await compressImage(file);
+      onChange(index, { ...block, src });
+    } catch {
+      alert("Gagal memproses foto. Coba file lain.");
+    }
   };
 
   if (block.type === "text") {
@@ -275,18 +322,20 @@ export function NewsEditor({
   const update = (updated: Partial<VillageNewsArticle>) =>
     setDraft((current) => (current ? { ...current, ...updated } : current));
 
-  const handleThumbnailFile = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleThumbnailFile = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) return;
     if (file.size > MAX_IMAGE_SIZE) {
-      alert("Ukuran foto maksimal 1,5 MB agar penyimpanan browser tetap aman.");
+      alert("Ukuran foto maksimal 10 MB agar penyimpanan browser tetap aman.");
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () =>
-      update({ imageUrl: String(reader.result) });
-    reader.readAsDataURL(file);
+    try {
+      const src = await compressImage(file);
+      update({ imageUrl: src });
+    } catch {
+      alert("Gagal memproses foto. Coba file lain.");
+    }
   };
 
   const handleBlockChange = (index: number, block: ContentBlock) => {

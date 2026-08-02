@@ -26,6 +26,14 @@ const STORAGE_KEYS = {
   news: "website-desa-news",
 };
 
+function saveToStorage(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn(`Gagal menyimpan "${key}" ke penyimpanan lokal:`, error);
+  }
+}
+
 const LEGACY_HISTORY_STORY =
   "Desa Sambilawang tumbuh dari permukiman agraris yang berkembang di sekitar jalur perdagangan lokal. Seiring bertambahnya penduduk, kebutuhan administrasi menjadi lebih kompleks dan memerlukan sistem pendataan yang lebih tertib.";
 const LEGACY_HISTORY_DEVELOPMENT =
@@ -202,7 +210,7 @@ export function AppProvider({
       return;
     }
 
-    window.localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+    saveToStorage(STORAGE_KEYS.profile, JSON.stringify(profile));
   }, [hasLoadedLocalData, profile]);
 
   useEffect(() => {
@@ -210,7 +218,7 @@ export function AppProvider({
       return;
     }
 
-    window.localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history));
+    saveToStorage(STORAGE_KEYS.history, JSON.stringify(history));
   }, [hasLoadedLocalData, history]);
 
   useEffect(() => {
@@ -218,16 +226,13 @@ export function AppProvider({
       return;
     }
 
-    window.localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(events));
+    saveToStorage(STORAGE_KEYS.events, JSON.stringify(events));
   }, [events, hasLoadedLocalData]);
 
   useEffect(() => {
     if (!hasLoadedLocalData) return;
 
-    window.localStorage.setItem(
-      STORAGE_KEYS.news,
-      JSON.stringify(news),
-    );
+    saveToStorage(STORAGE_KEYS.news, JSON.stringify(news));
   }, [hasLoadedLocalData, news]);
 
   useEffect(() => {
