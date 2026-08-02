@@ -226,30 +226,33 @@ function NewsCard({
 }) {
   return (
     <article
-      className={`mt-5 overflow-hidden rounded-[24px] border border-[#dcd3bc] bg-white shadow-[0_10px_30px_rgba(74,94,42,.08)] ${featured ? "grid md:grid-cols-[1.05fr_.95fr]" : ""}`}
+      className={`group mt-5 overflow-hidden rounded-[24px] border border-[#dcd3bc] bg-white shadow-[0_10px_30px_rgba(74,94,42,.08)] transition hover:shadow-[0_18px_45px_rgba(74,94,42,.14)] ${featured ? "grid md:grid-cols-[1.05fr_.95fr]" : ""}`}
     >
-      <img
-        src={article.imageUrl}
-        alt={article.imageAlt}
-        className={
-          featured
-            ? "h-64 w-full object-cover md:h-full"
-            : "h-48 w-full object-cover"
-        }
-      />
+      <div className="relative overflow-hidden">
+        <img
+          src={article.imageUrl}
+          alt={article.imageAlt}
+          loading="lazy"
+          decoding="async"
+          className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${featured ? "h-64 md:h-full" : "h-48"}`}
+        />
+        <p className="absolute left-4 top-4 rounded-full bg-[#4a5e2a]/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+          {article.category}
+        </p>
+      </div>
       <div className="p-6 lg:p-8">
         <p className="text-xs font-bold uppercase tracking-[.14em] text-[#4a5e2a]">
-          {article.category} · {formatNewsDate(article.date)}
+          {formatNewsDate(article.date)}
         </p>
-        <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2b301f]">
+        <h3 className="mt-3 font-[family-name:var(--font-heading)] text-2xl font-bold leading-tight text-[#2b301f] transition group-hover:text-[#4a5e2a]">
           {article.title}
         </h3>
         <p className="mt-3 leading-7 text-[#6b715c]">{article.excerpt}</p>
         <Link
           href={`/berita-desa/${article.slug}`}
-          className="mt-5 inline-flex text-sm font-bold text-[#4a5e2a] hover:text-[#38471f]"
+          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#4a5e2a] transition group-hover:gap-2.5 group-hover:text-[#38471f]"
         >
-          Baca selengkapnya →
+          Baca selengkapnya <span aria-hidden="true">→</span>
         </Link>
         {onEdit && (
           <div className="mt-5 flex gap-2 border-t border-[#dcd3bc] pt-4">

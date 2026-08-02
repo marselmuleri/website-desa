@@ -1,6 +1,10 @@
+export type ImageBlockSize = "auto" | "wide" | "tall";
+
+export type TextAlign = "left" | "center" | "right" | "justify";
+
 export type ContentBlock =
-  | { type: "text"; text: string }
-  | { type: "image"; src: string; alt: string };
+  | { type: "text"; text: string; align?: TextAlign }
+  | { type: "image"; src: string; alt: string; size?: ImageBlockSize };
 
 export interface VillageNewsArticle {
   slug: string;

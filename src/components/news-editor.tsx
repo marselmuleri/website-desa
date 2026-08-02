@@ -81,6 +81,40 @@ function ContentBlockEditor({
             </button>
           </div>
         </div>
+        <label className="block text-sm font-bold text-[#2b301f]">
+          Perataan teks
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(
+              [
+                { value: undefined, label: "Kiri" },
+                { value: "center", label: "Tengah" },
+                { value: "right", label: "Kanan" },
+                { value: "justify", label: "Rata" },
+              ] as const
+            ).map((option) => {
+              const selected = block.align === option.value;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  onClick={() =>
+                    onChange(index, {
+                      ...block,
+                      align: option.value,
+                    })
+                  }
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+                    selected
+                      ? "border-[#4a5e2a] bg-[#4a5e2a] text-white"
+                      : "border-dashed border-[#a6b685] text-[#4a5e2a] hover:bg-[#eef4e2]"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+        </label>
         <textarea
           rows={4}
           value={block.text}
@@ -152,6 +186,39 @@ function ContentBlockEditor({
             onChange={(e) => onChange(index, { ...block, alt: e.target.value })}
             className="mt-1 w-full rounded-xl border border-[#dcd3bc] p-3 text-sm"
           />
+        </label>
+        <label className="block text-sm font-bold text-[#2b301f]">
+          Ukuran tampilan
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(
+              [
+                { value: undefined, label: "Otomatis" },
+                { value: "wide", label: "Lebar (16:9)" },
+                { value: "tall", label: "Potret (3:4)" },
+              ] as const
+            ).map((option) => {
+              const selected = block.size === option.value;
+              return (
+                <button
+                  key={option.label}
+                  type="button"
+                  onClick={() =>
+                    onChange(index, {
+                      ...block,
+                      size: option.value,
+                    })
+                  }
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+                    selected
+                      ? "border-[#4a5e2a] bg-[#4a5e2a] text-white"
+                      : "border-dashed border-[#a6b685] text-[#4a5e2a] hover:bg-[#eef4e2]"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
         </label>
         {block.src && (
           <img
