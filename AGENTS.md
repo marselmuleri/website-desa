@@ -7,6 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # website-desa — Kalender Digital Desa
 
 Next.js 16.2.10 · React 19.2.4 · TypeScript 5 · Tailwind CSS 4 · Bun
+Deps also include `@neondatabase/serverless` (news storage) and `qrcode`. `@vercel/blob` is retired (migrated to Neon) but kept installed for rollback.
 
 ## Commands
 
@@ -15,26 +16,32 @@ Next.js 16.2.10 · React 19.2.4 · TypeScript 5 · Tailwind CSS 4 · Bun
 | `bun dev` | next dev |
 | `bun run build` | next build |
 | `bun run lint` | eslint (flat config, `eslint.config.mjs`) |
+| `bun run db:setup` | create `news` table in Neon + seed defaults (`db/seed.ts`) |
 
 No test runner, no typecheck script, no codegen.
 
 ## Architecture
 
-- **`src/app/`** — App Router: `/` (calendar), `/profil-desa`, `/sejarah-desa`, `/login`
-- **`src/app/api/`** — Route handlers: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/events`
-- **`src/components/`** — Client components. `app-provider.tsx` is the root context (state + localStorage persistence + server-side event fetch).
-- **`src/lib/`** — Pure logic. `village-data.ts` = types, defaults, helpers. `events-source.ts` = CSV fetch & parse. `auth.ts` = cookie name constant.
+- **`src/app/`** — App Router: `/` (calendar), `/profil-desa`, `/sejarah-desa`, `/berita-desa`, `/berita-desa/[slug]`, `/login`. Also `sitemap.ts` / `robots.ts` (use `NEXT_PUBLIC_SITE_URL`, default `https://website-desa.vercel.app`).
+- **`src/app/api/`** — Route handlers: `GET /api/events`, `GET+POST /api/news`, `POST /api/auth/login`, `POST /api/auth/logout`.
+- **`src/components/`** — Client components. `app-provider.tsx` is the root context: holds `profile`, `history`, `events`, `news` state, localStorage persistence, and a 30s polling loop (+ re-sync on tab focus/visibility) that fetches `/api/events` and `/api/news`. `news-editor.tsx` renders only when `isAdmin`.
+- **`src/lib/`** — Pure logic. `village-data.ts` = types, defaults, helpers. `village-news.ts` = news types + hardcoded fallback articles. `news-db.ts` = Neon layer (env-guarded). `auth.ts` = cookie name constant. **`events-source.ts` (CSV parsing) is dead code** — nothing imports it.
 - All imports use `@/` alias → `./src/`.
 
 ## Data model
 
-- **Events** are fetched at runtime via `GET /api/events` → fetches `GOOGLE_SHEET_CSV_URL` env var, parses CSV, falls back to hardcoded defaults in `village-data.ts`. No database.
-- **Profile & History** stored in `localStorage` only (keys: `website-desa-profile`, `website-desa-history`). Editable in-browser by admin, lost on cache clear.
-- **Admin auth**: cookie `website-desa-admin=1` (httpOnly, 7-day expiry). Credentials hardcoded: `admin` / `desa123` in `village-data.ts`.
+- **Events**: client polls `GET /api/events` → fetches `APPS_SCRIPT_EVENTS_URL` (a Google Apps Script endpoint returning a JSON array), then falls back to localStorage key `website-desa-events`, then `defaultVillageEvents`. No DB. `GOOGLE_SHEET_CSV_URL` and `events-source.ts` are legacy/unused.
+- **Profile & History**: localStorage only (keys `website-desa-profile`, `website-desa-history`). Editable in-browser by admin, lost on cache clear.
+- **News**: `GET /api/news` / `POST /api/news` read & write the `news` table in Neon via `src/lib/news-db.ts` (admin-only POST, cookie-checked). Requires `DATABASE_URL`; without it GET returns `{news: null}` and the app silently uses hardcoded `villageNews` + localStorage key `website-desa-news`. `updateNews()` POSTs on every edit and surfaces sync success/failure to the UI. DB schema lives in `db/schema.sql`; `bun run db:setup` creates the table + seeds defaults. Old Blob code is commented out at the bottom of `news/route.ts`.
+- **Admin auth**: cookie `website-desa-admin=1` (httpOnly, 7-day). Credentials come from `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars (not hardcoded); username is lowercased before compare. If either var is unset, login always fails.
 
 ## Environment
 
-Copy `.env.example` — three vars for Google Forms/Sheets integration. All public routes work without them (fallback defaults used).
+Copy `.env.example`. Caveats:
+- The events API actually reads `APPS_SCRIPT_EVENTS_URL`, which is **missing from `.env.example`** — add it or events fall back to defaults.
+- `.env.example` still lists legacy `GOOGLE_SHEET_CSV_URL`; nothing in the live path uses it.
+- `ADMIN_USERNAME` / `ADMIN_PASSWORD` / `DATABASE_URL` gate admin login and news sync.
+- `.env` / `.env.local` are git-ignored.
 
 ## Style
 

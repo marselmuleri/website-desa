@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:setup": "bun db/seed.ts",
+    "db:migrate-blob": "bun db/migrate-blob.ts"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
     "@vercel/blob": "^2.6.1",
     "next": "16.2.10",
     "qrcode": "^1.5.4",
