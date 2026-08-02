@@ -1,6 +1,7 @@
 // Lapisan penyimpanan artikel berita di Neon (PostgreSQL).
 // Env-guarded: tanpa DATABASE_URL (atau URL tidak valid) semua fungsi no-op,
 // agar build/import tidak pernah crash karena nilai env yang buruk.
+// Redeploy trigger: env Vercel DATABASE_URL sudah diverifikasi valid.
 import { neon } from "@neondatabase/serverless";
 import type {
   ContentBlock,
