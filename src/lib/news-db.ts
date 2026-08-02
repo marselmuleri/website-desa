@@ -1,13 +1,25 @@
 // Lapisan penyimpanan artikel berita di Neon (PostgreSQL).
-// Env-guarded: tanpa DATABASE_URL semua fungsi no-op.
+// Env-guarded: tanpa DATABASE_URL (atau URL tidak valid) semua fungsi no-op,
+// agar build/import tidak pernah crash karena nilai env yang buruk.
 import { neon } from "@neondatabase/serverless";
 import type {
   ContentBlock,
   VillageNewsArticle,
 } from "./village-news";
 
-const databaseUrl = process.env.DATABASE_URL;
-const sql = databaseUrl ? neon(databaseUrl) : null;
+let sql: ReturnType<typeof neon> | null = null;
+
+try {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (databaseUrl) {
+    sql = neon(databaseUrl);
+  }
+} catch (error) {
+  console.error(
+    "DATABASE_URL tidak valid; penyimpanan Neon dinonaktifkan:",
+    error instanceof Error ? error.message : String(error),
+  );
+}
 
 export const isNeonConfigured = sql !== null;
 
