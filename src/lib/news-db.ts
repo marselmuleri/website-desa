@@ -1,3 +1,5 @@
+// Lapisan penyimpanan artikel berita di Neon (PostgreSQL).
+// Env-guarded: tanpa DATABASE_URL semua fungsi no-op.
 import { neon } from "@neondatabase/serverless";
 import type {
   ContentBlock,
