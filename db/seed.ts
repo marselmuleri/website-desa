@@ -1,3 +1,4 @@
+// Membuat tabel news di Neon lalu mengisi artikel bawaan (idempoten).
 import { neon } from "@neondatabase/serverless";
 import { villageNews } from "../src/lib/village-news";
 
