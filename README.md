@@ -38,8 +38,34 @@ Salin `.env.example` menjadi `.env.local` lalu isi tautan yang sesuai.
 - `NEXT_PUBLIC_GOOGLE_FORM_URL`: tautan Google Form untuk input data.
 - `NEXT_PUBLIC_GOOGLE_SPREADSHEET_URL`: tautan Google Spreadsheet untuk akses data.
 - `GOOGLE_SHEET_CSV_URL`: tautan CSV publik spreadsheet yang dibaca API `/api/events`.
+- `ADMIN_USERNAME` / `ADMIN_PASSWORD`: kredensial login admin.
+- `DATABASE_URL`: koneksi PostgreSQL self-hosted untuk penyimpanan artikel (`news`).
 
-Semua fitur publik tetap berjalan tanpa env (menggunakan data contoh bawaan).
+Semua fitur publik tetap berjalan tanpa env (menggunakan data contoh bawaan), kecuali penyimpanan artikel yang membutuhkan `DATABASE_URL`.
+
+## Database (Artikel)
+
+Artikel berita disimpan di PostgreSQL self-hosted (driver `postgres`/postgres.js), bukan Vercel/Neon/Blob. Siapkan basis data lalu buat tabel:
+
+```bash
+# 1. Buat database & user di server Postgres
+sudo -u postgres psql       # lalu: CREATE USER desa WITH PASSWORD '...'; CREATE DATABASE website_desa OWNER desa;
+
+# 2. Isi DATABASE_URL di .env
+
+# 3. Buat tabel + seed artikel bawaan
+bun run db:setup
+```
+
+Struktur tabel tercantum di `db/schema.sql`.
+
+## Menjalankan di VPS (self-hosted)
+
+```bash
+bun install
+bun run build
+bunx pm2 start ecosystem.config.js   # atau: NEXT_PUBLIC_SITE_URL=... bun start
+```
 
 ## Format Spreadsheet
 

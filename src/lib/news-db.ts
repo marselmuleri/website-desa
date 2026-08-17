@@ -1,28 +1,27 @@
-// Lapisan penyimpanan artikel berita di Neon (PostgreSQL).
+// Lapisan penyimpanan artikel berita di PostgreSQL (self-hosted).
 // Env-guarded: tanpa DATABASE_URL (atau URL tidak valid) semua fungsi no-op,
 // agar build/import tidak pernah crash karena nilai env yang buruk.
-// Redeploy trigger: env Vercel DATABASE_URL sudah diverifikasi valid.
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 import type {
   ContentBlock,
   VillageNewsArticle,
 } from "./village-news";
 
-let sql: ReturnType<typeof neon> | null = null;
+let sql: postgres.Sql | null = null;
 
 try {
   const databaseUrl = process.env.DATABASE_URL;
   if (databaseUrl) {
-    sql = neon(databaseUrl);
+    sql = postgres(databaseUrl);
   }
 } catch (error) {
   console.error(
-    "DATABASE_URL tidak valid; penyimpanan Neon dinonaktifkan:",
+    "DATABASE_URL tidak valid; penyimpanan Postgres dinonaktifkan:",
     error instanceof Error ? error.message : String(error),
   );
 }
 
-export const isNeonConfigured = sql !== null;
+export const isPostgresConfigured = sql !== null;
 
 interface NewsRow {
   slug: string;
@@ -83,10 +82,12 @@ export async function replaceAllNews(
     return;
   }
 
-  await sql.transaction((tx) => [
-    tx`DELETE FROM news`,
-    ...articles.map(
-      (article, index) => tx`
+  await sql.begin(async (tx) => {
+    await tx`DELETE FROM news`;
+
+    for (let index = 0; index < articles.length; index += 1) {
+      const article = articles[index];
+      await tx`
         INSERT INTO news (slug, title, excerpt, content, date, category, author, image_url, image_alt, position)
         VALUES (
           ${article.slug},
@@ -100,7 +101,7 @@ export async function replaceAllNews(
           ${article.imageAlt},
           ${index}
         )
-      `,
-    ),
-  ]);
+      `;
+    }
+  });
 }

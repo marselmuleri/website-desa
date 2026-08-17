@@ -1,17 +1,17 @@
-// Membuat tabel news di Neon lalu mengisi artikel bawaan (idempoten).
-import { neon } from "@neondatabase/serverless";
+// Membuat tabel news di Postgres lalu mengisi artikel bawaan (idempoten).
+import postgres from "postgres";
 import { villageNews } from "../src/lib/village-news";
 
 const databaseUrl = process.env.DATABASE_URL;
 
 if (!databaseUrl) {
   console.error(
-    "DATABASE_URL belum diatur. Salin .env.example, isi connection string Neon, lalu jalankan lagi.",
+    "DATABASE_URL belum diatur. Isi connection string Postgres, lalu jalankan lagi.",
   );
   process.exit(1);
 }
 
-const sql = neon(databaseUrl);
+const sql = postgres(databaseUrl);
 
 await sql`
   CREATE TABLE IF NOT EXISTS news (
@@ -49,5 +49,7 @@ for (let index = 0; index < villageNews.length; index += 1) {
     ON CONFLICT (slug) DO NOTHING
   `;
 }
+
+await sql.end();
 
 console.log(`Tabel news siap. ${villageNews.length} artikel bawaan sudah tersedia.`);
